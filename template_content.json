@@ -1,0 +1,122 @@
+[
+  {
+    "slide_number": 1,
+    "title": "",
+    "text": [
+      "SWARNANDHRA COLLEGE OF ENGINEERING AND TECHNOLOGY\nNarsapur, Andhra Pradesh \u00b7 Affiliated to JNTUK",
+      "\u26a1 36-HOUR HACKATHON \u26a1",
+      "VISION X",
+      "2026",
+      "PROJECT TITLE : JANARAKSHA AI",
+      "Team Name \u00b7 CODE WARRIORS"
+    ]
+  },
+  {
+    "slide_number": 2,
+    "title": "Objective",
+    "text": [
+      "0 2 \u00b7 O B J E C T I V E",
+      "[ Write your project's primary objective here in 2\u20133 concise sentences. What problem are you solving? Who benefits from it? What is the key goal? ]",
+      "SWARNANDHRA CET \u00b7 VISION X 2026 \u00b7 36-Hour Hackathon",
+      "2 / 7"
+    ]
+  },
+  {
+    "slide_number": 3,
+    "title": "Functional Features",
+    "text": [
+      "0 3 \u00b7 F E AT U R E S",
+      "Core Feature #1",
+      "Describe the primary functionality. What can the user do? How does it work?",
+      "Core Feature #2",
+      "Describe a key technical feature, such as real-time processing, AI integration, etc.",
+      "Core Feature #3\n\n\nDescribe data management, storage, or retrieval features of your system.",
+      "Core Feature #4",
+      "Describe any cloud, API, or connectivity features your solution provides.",
+      "Core Feature #5",
+      "Describe AI/ML capabilities, smart automation, or analytics functions.",
+      "SWARNANDHRA CET \u00b7 VISION X 2026 \u00b7 36-Hour Hackathon",
+      "3 / 7",
+      "Bonus / Stretch\n\n\nAny additional features planned if time permits during the hackathon."
+    ]
+  },
+  {
+    "slide_number": 4,
+    "title": "Architecture & Methodology",
+    "text": [
+      "0 4 \u00b7 A R C H I T E C T U R E",
+      "User Interface / Frontend\nWeb App \u00b7 Mobile \u00b7 Dashboard",
+      "\u2193",
+      "API Gateway / Business Logic\nREST API \u00b7 Auth \u00b7 Routing \u00b7 Controllers",
+      "\u2193",
+      "Core Processing / ML Engine\nAlgorithms \u00b7 AI Models \u00b7 Data Pipeline",
+      "\u2193",
+      "Database / Storage Layer\nSQL / NoSQL \u00b7 Cloud Storage \u00b7 Cache",
+      "\u2193",
+      "Infrastructure / Deployment\nDocker \u00b7 Cloud \u00b7 CI/CD \u00b7 Monitoring",
+      "Development Methodology",
+      "1",
+      "Phase 1 \u00b7 Plan (0\u20134 hrs)\nIdeation \u2192 requirements \u2192 design mockups",
+      "2",
+      "Phase 2 \u00b7 Build (4\u201328 hrs)\nAgile sprints \u2192 core feature development",
+      "3",
+      "Phase 3 \u00b7 Test (28\u201334 hrs)\nUnit tests \u2192 integration \u2192 bug fixes",
+      "4",
+      "SWARNANDHRA CET \u00b7 VISION X 2026 \u00b7 36-Hour Hackathon",
+      "4 / 7",
+      "Phase 4 \u00b7 Deploy (34\u201336 hrs)\nFinal demo \u2192 documentation \u2192 submission"
+    ]
+  },
+  {
+    "slide_number": 5,
+    "title": "Technologies Used",
+    "text": [
+      "0 5 \u00b7 T E C H N O L O G I E S",
+      "\u25b8 React.js / Vue.js / Angular\n\n\u25b8 HTML5 \u00b7 CSS3 \u00b7 Tailwind CSS\n\n\u25b8 Figma (UI/UX Design)",
+      "Frontend\tBackend",
+      "\u25b8 Node.js / Python (Flask/FastAPI)\n\n\u25b8 REST API / GraphQL\n\n\u25b8 JWT Authentication",
+      "Database",
+      "\u25b8 MySQL / PostgreSQL (SQL)\n\n\u25b8 MongoDB / Firebase (NoSQL)\n\n\u25b8 Redis (Cache)",
+      "AI / ML",
+      "\u25b8 Python \u00b7 TensorFlow \u00b7 PyTorch\n\n\u25b8 OpenAI API / HuggingFace\n\n\u25b8 Scikit-learn \u00b7 Pandas \u00b7 NumPy",
+      "Cloud & DevOps",
+      "\u25b8 AWS / GCP / Azure\n\n\u25b8 Docker \u00b7 Kubernetes\n\n\u25b8 GitHub Actions (CI/CD)",
+      "Tools & Misc",
+      "SWARNANDHRA CET \u00b7 VISION X 2026 \u00b7 36-Hour Hackathon",
+      "5 / 7",
+      "\u25b8 VS Code \u00b7 Postman \u00b7 Git\n\n\u25b8 Jupyter Notebook\n\n\u25b8 Figma \u00b7 Canva \u00b7 Notion"
+    ]
+  },
+  {
+    "slide_number": 6,
+    "title": "Outcomes & Impact",
+    "text": [
+      "0 6 \u00b7 O U T C O M E S",
+      "36 hrs\nDevelopment Sprint",
+      "100%\nFeature Completion Goal",
+      "X+\nReal Users / Use-cases",
+      "\ud83c\udfaf",
+      "Working Prototype\nA fully functional MVP demonstrating core features within 36 hours.",
+      "\ud83d\udcca",
+      "Measurable Impact\nDemonstrate quantifiable improvement over current approaches.",
+      "\ud83d\udce6",
+      "Deployable Product\nCode hosted on GitHub, with live demo URL and documentation.",
+      "\ud83c\udfc6",
+      "SWARNANDHRA CET \u00b7 VISION X 2026 \u00b7 36-Hour Hackathon",
+      "6 / 7",
+      "Competition Readiness\nPolished pitch deck, demo video, and presentation prepared."
+    ]
+  },
+  {
+    "slide_number": 7,
+    "title": "Conclusion",
+    "text": [
+      "0 7 \u00b7 C O N C L U S I O N",
+      "[ Summarize your project in 2\u20133 sentences. Restate the problem, how your solution addresses it, and the value it brings to users and society. ]",
+      "Problem Solved\n\n\nOur solution directly addresses [problem] using [approach].",
+      "Innovation\n\n\nThe project introduces [unique aspect] not found in existing solutions.",
+      "Future Scope\n\n\nPost-hackathon, this can scale to [market / real-world deployment].",
+      "\ud83c\udfc6 Thank You!\t\u00b7\tVISION X 2026 \u00b7 36-Hour Hackathon \u00b7 SWARNANDHRA CET"
+    ]
+  }
+]
