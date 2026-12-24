@@ -76,12 +76,12 @@ function Results({ data, onBack, t }) {
             group.medicines.map(m => `  • ${m.name} (${m.brand}) - ${m.dose}, ${m.frequency}`).join('\n')
         ).join('\n\n')
         const nutri = data.nutrition.map(n => `  - ${n.title}: ${n.foods.join(', ')}`).join('\n')
-        const text = `🔬 *JanRakshak AI - Patient Risk Profile*\n\n` +
+        const text = `🔬 *Health Predictor - Patient Risk Profile*\n\n` +
             `*Overall Status:* ${data.overall_status}\n` +
             `*Risk Levels:* ❤️ Heart: ${data.heart.level} | 🩸 Diabetes: ${data.diabetes.level} | 🏥 Anemia: ${data.anemia.level}\n\n` +
             `*AI Nutrition Advice:*\n${nutri}\n\n` +
             `*Prescriptions:*\n${meds}\n\n` +
-            `⚠️ Consult a doctor before starting treatment. JanRakshak AI (Rural Health).`
+            `⚠️ Consult a doctor before starting treatment. Health Predictor (Rural Health).`
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
     }
     const getBadgeClass = (risk) => {

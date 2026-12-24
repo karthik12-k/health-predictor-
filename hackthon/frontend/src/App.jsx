@@ -21,7 +21,7 @@ function App() {
   // --- Background Auto-Sync ---
   React.useEffect(() => {
     const syncOfflineRecords = async () => {
-      const history = JSON.parse(localStorage.getItem('janrakshak_history') || '[]')
+      const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
       const unsynced = history.filter(h => h.status === 'pending_sync')
 
       for (const record of unsynced) {
@@ -43,7 +43,7 @@ function App() {
       
       if (response.ok) {
         const data = await response.json()
-        const history = JSON.parse(localStorage.getItem('janrakshak_history') || '[]')
+        const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
         const updatedHistory = history.map(h => {
           if (h.date === record.date) {
             // Merge AI results & remove pending status
@@ -51,8 +51,8 @@ function App() {
           }
           return h
         })
-        localStorage.setItem('janrakshak_history', JSON.stringify(updatedHistory))
-        console.log(`✅ JanRakshak Sync: Record from ${new Date(record.date).toLocaleTimeString()} synced.`)
+        localStorage.setItem('health_predictor_history', JSON.stringify(updatedHistory))
+        console.log(`✅ Health Predictor Sync: Record from ${new Date(record.date).toLocaleTimeString()} synced.`)
       }
     } catch (e) {
       // Background fail is silent - it will retry next interval
@@ -121,18 +121,18 @@ function App() {
         setPredictionData(data)
         setView('results')
 
-        const history = JSON.parse(localStorage.getItem('janrakshak_history') || '[]')
+        const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
         history.unshift({ ...data, date: new Date().toISOString(), patient: formData, status: 'synced' })
-        localStorage.setItem('janrakshak_history', JSON.stringify(history.slice(0, 50)))
+        localStorage.setItem('health_predictor_history', JSON.stringify(history.slice(0, 50)))
 
       } catch (error) {
         console.error('Error fetching prediction:', error)
         // Advanced Local CDSS Fallback
         const offlineResult = calculateOfflineRisk(formData)
         
-        const history = JSON.parse(localStorage.getItem('janrakshak_history') || '[]')
+        const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
         history.unshift({ ...offlineResult, date: new Date().toISOString(), patient: formData, status: 'pending' })
-        localStorage.setItem('janrakshak_history', JSON.stringify(history.slice(0, 50)))
+        localStorage.setItem('health_predictor_history', JSON.stringify(history.slice(0, 50)))
         
         setPredictionData(offlineResult)
         setView('results')
@@ -275,7 +275,7 @@ function App() {
       <EmergencyAlert />
 
       <footer style={{ textAlign: 'center', padding: '2rem', color: '#777', marginTop: 'auto' }}>
-        &copy; 2026 JanRakshak AI. Designed for Rural Empowerment.
+        &copy; 2026 Health Predictor. Designed for Rural Empowerment.
       </footer>
     </div>
   )

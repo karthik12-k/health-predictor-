@@ -1,1 +1,1 @@
-🌱 JanRakshak AI | "Predict Before It's Critical" | 600M+ | Rural Indians | 20+ | Diseases | 3 | Languages | 1-tap | Emergency | Healthcare &amp; Social Impact  |  Built with React + Python + AI
+🌱 Health Predictor | "Predict Before It's Critical" | 600M+ | Rural Indians | 20+ | Diseases | 3 | Languages | 1-tap | Emergency | Healthcare &amp; Social Impact  |  Built with React + Python + AI

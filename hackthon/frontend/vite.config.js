@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
       manifest: {
-        name: 'JanRakshak AI',
-        short_name: 'JanRakshak',
+        name: 'Health Predictor',
+        short_name: 'Health Predictor',
         description: 'Elite Rural Healthcare AI',
         theme_color: '#2d6a4f',
         icons: [

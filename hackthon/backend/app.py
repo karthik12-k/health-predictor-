@@ -166,7 +166,7 @@ def predict():
         try:
             geo_resp = http_requests.get(
                 f'https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lng}&format=json',
-                headers={'User-Agent': 'JanRakshak-AI/1.0', 'Accept-Language': 'en'},
+                headers={'User-Agent': 'Health-Predictor/1.0', 'Accept-Language': 'en'},
                 timeout=5
             )
             geo_data = geo_resp.json()

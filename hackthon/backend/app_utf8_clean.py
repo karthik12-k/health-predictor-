@@ -49,8 +49,8 @@ def serve_frontend(path):
     else:
         return jsonify({
             'status': 'online',
-            'service': 'JanRakshak AI Backend API',
-            'message': '🌱 JanRakshak AI API is running successfully on Render!',
+            'service': 'Health Predictor Backend API',
+            'message': '🌱 Health Predictor API is running successfully on Render!',
             'version': '1.0.0'
         })
 
@@ -187,7 +187,7 @@ def predict():
         try:
             geo_resp = http_requests.get(
                 f'https://nominatim.openstreetmap.org/reverse?lat={lat}&lon={lng}&format=json',
-                headers={'User-Agent': 'JanRakshak-AI/1.0', 'Accept-Language': 'en'},
+                headers={'User-Agent': 'Health-Predictor/1.0', 'Accept-Language': 'en'},
                 timeout=5
             )
             geo_data = geo_resp.json()

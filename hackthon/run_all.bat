@@ -1,13 +1,13 @@
 @echo off
 echo ===================================================
-echo 🌱 Starting JanRakshak AI Servers
+echo 🌱 Starting Health Predictor Servers
 echo ===================================================
 
 echo [1/2] Starting Backend API (Flask) in a new window...
-start "JanRakshak Backend" cmd /k "cd backend && call ..\.venv\Scripts\activate && python app_utf8_clean.py"
+start "Health Predictor Backend" cmd /k "cd backend && call ..\.venv\Scripts\activate && python app_utf8_clean.py"
 
 echo [2/2] Starting Frontend (React/Vite) in a new window...
-start "JanRakshak Frontend" cmd /k "cd frontend && npm run dev"
+start "Health Predictor Frontend" cmd /k "cd frontend && npm run dev"
 
 echo.
 echo ✅ Both servers are launching! 

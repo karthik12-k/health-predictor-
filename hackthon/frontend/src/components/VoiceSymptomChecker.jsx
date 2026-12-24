@@ -151,9 +151,9 @@ function VoiceSymptomChecker({ t }) {
                 diagnosis: results,
                 mode: isOffline ? 'Offline AI' : 'Cloud AI'
             }
-            const existing = JSON.parse(localStorage.getItem('janrakshak_records') || '[]')
+            const existing = JSON.parse(localStorage.getItem('health_predictor_records') || '[]')
             existing.unshift(record)
-            localStorage.setItem('janrakshak_records', JSON.stringify(existing))
+            localStorage.setItem('health_predictor_records', JSON.stringify(existing))
 
         }, 1500)
     }

@@ -1,6 +1,6 @@
 export const translations = {
     en: {
-        title: "JanRakshak AI",
+        title: "Health Predictor",
         tagline: "Predict Before It’s Critical",
         start_screening: "Start Health Screening",
         home: "Home",
@@ -36,7 +36,7 @@ export const translations = {
         description: "AI-powered rural health risk detection. Early screening for heart disease, diabetes, and anemia."
     },
     hi: {
-        title: "जनरक्षक AI",
+        title: "Health Predictor",
         tagline: "गंभीर होने से पहले भविष्यवाणी करें",
         start_screening: "स्वास्थ्य स्क्रीनिंग शुरू करें",
         home: "होम",
@@ -72,7 +72,7 @@ export const translations = {
         description: "AI-आधारित ग्रामीण स्वास्थ्य जोखिम पहचान। हृदय रोग, मधुमेह और एनीमिया की शीघ्र स्क्रीनिंग।"
     },
     te: {
-        title: "జనరక్షక్ AI",
+        title: "Health Predictor",
         tagline: "క్లిష్టంగా మారకముందే అంచనా వేయండి",
         start_screening: "ఆరోగ్య స్క్రీనింగ్ ప్రారంభించండి",
         home: "హోమ్",
@@ -108,7 +108,7 @@ export const translations = {
         description: "AI-ఆధారిత గ్రామీణ ఆరోగ్య ప్రమాద గుర్తింపు. గుండె జబ్బులు, మధుమేహం మరియు రక్తహీనత కోసం ముందస్తు స్క్రీనింగ్."
     },
     mr: {
-        title: "जनरक्षक AI",
+        title: "Health Predictor",
         tagline: "गंभीर होण्यापूर्वी अंदाज लावा",
         start_screening: "आरोग्य तपासणी सुरू करा",
         home: "होम",
@@ -144,7 +144,7 @@ export const translations = {
         description: "AI-आधारित ग्रामीण आरोग्य जोखीम ओळख. हृदयविकार, मधुमेह आणि ॲनिमियाची लवकर तपासणी."
     },
     bn: {
-        title: "জনরক্ষক AI",
+        title: "Health Predictor",
         tagline: "গুরুতর হওয়ার আগেই পূর্বাভাস দিন",
         start_screening: "স্বাস্থ্য স্ক্রিনিং শুরু করুন",
         home: "হোম",
@@ -180,7 +180,7 @@ export const translations = {
         description: "AI-চালিত গ্রামীণ স্বাস্থ্য ঝুঁকি সনাক্তকরণ। হৃদরোগ, ডায়াবেটিস এবং রক্তাল্পতার প্রাথমিক স্ক্রিনিং।"
     },
     ta: {
-        title: "ஜனரக்ஷக் AI",
+        title: "Health Predictor",
         tagline: "தீவிரமாகும் முன் கணிக்கவும்",
         start_screening: "சுகாதார சோதனையைத் தொடங்கவும்",
         home: "முகப்பு",
@@ -216,7 +216,7 @@ export const translations = {
         description: "AI-ஆல் இயக்கப்படும் கிராமப்புற சுகாதார இடர் கண்டறிதல். இதய நோய், நீரிழிவு மற்றும் இரத்த சோகைக்கான ஆரம்ப பரிசோதனை."
     },
     kn: {
-        title: "ಜನರಕ್ಷಕ AI",
+        title: "Health Predictor",
         tagline: "ಗಂಭೀರವಾಗುವ ಮೊದಲೇ ಊಹಿಸಿ",
         start_screening: "ಆರೋಗ್ಯ ತಪಾಸಣೆ ಪ್ರಾರಂಭಿಸಿ",
         home: "ಮುಖಪುಟ",
@@ -252,7 +252,7 @@ export const translations = {
         description: "AI-ಚಾಲಿತ ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ ಅಪಾಯ ಪತ್ತೆ. ಹೃದಯ ಕಾಯಿಲೆ, ಮಧುಮೇಹ ಮತ್ತು ರಕ್ತಹೀನತೆಗೆ ಆರಂಭಿಕ ತಪಾಸಣೆ."
     },
     or: {
-        title: "ଜନରକ୍ଷକ AI",
+        title: "Health Predictor",
         tagline: "ଗୁରୁତର ହେବା ପୂର୍ବରୁ ଅନୁମାନ କରନ୍ତୁ",
         start_screening: "ସ୍ୱାସ୍ଥ୍ୟ ସ୍କ୍ରିନିଂ ଆରମ୍ଭ କରନ୍ତୁ",
         home: "ହୋମ୍",
@@ -288,7 +288,7 @@ export const translations = {
         description: "AI- ଚାଳିତ ଗ୍ରାମୀଣ ସ୍ୱାସ୍ଥ୍ୟ ବିପଦ ଚିହ୍ନଟ | ହୃଦୟ ରୋଗ, ମଧୁମେହ ଏବଂ ରକ୍ତହୀନତା ପାଇଁ ପ୍ରାରମ୍ଭିକ ସ୍କ୍ରିନିଂ |"
     },
     gu: {
-        title: "જનરક્ષક AI",
+        title: "Health Predictor",
         tagline: "ગંભીર બને તે પહેલાં આગાહી કરો",
         start_screening: "સ્વાસ્થ્ય સ્ક્રિનિંગ શરૂ કરો",
         home: "હોમ",
@@ -324,7 +324,7 @@ export const translations = {
         description: "AI-સંચાલિત ગ્રામીણ આરોગ્ય જોખમ શોધ. હૃદય રોગ, ડાયાબિટીસ અને એનિમિયા માટે પ્રારંભિક સ્ક્રિનિંગ."
     },
     pa: {
-        title: "ਜਨਰਕਸ਼ਕ AI",
+        title: "Health Predictor",
         tagline: "ਗੰਭੀਰ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਭਵਿੱਖਬਾਣੀ ਕਰੋ",
         start_screening: "ਸਿਹਤ ਸਕ੍ਰੀਨਿੰਗ ਸ਼ੁਰੂ ਕਰੋ",
         home: "ਹੋਮ",

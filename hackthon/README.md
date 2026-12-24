@@ -1,4 +1,4 @@
-# 🌱 JanRakshak AI: "Predict Before It's Critical"
+# 🌱 Health Predictor: "Predict Before It's Critical"
 ### 🏆 VISION X 2026 National Level Hackathon Submission
 
 [![React](https://img.shields.io/badge/Frontend-React%2018-blue)](https://reactjs.org/)
@@ -19,7 +19,7 @@
 ---
 
 ## 📖 Introduction
-**JanRakshak AI** is a hyper-resilient, offline-first medical intelligence platform designed specifically for **India's 1.2 Million ASHA workers**. It brings clinical-grade AI diagnostics and risk scoring to a ₹6,000 smartphone, ensuring that the **600 Million rural citizens** living in "Dark Zones" (no internet) are never more than a few clicks away from a life-saving diagnosis.
+**Health Predictor** is a hyper-resilient, offline-first medical intelligence platform designed specifically for **India's 1.2 Million ASHA workers**. It brings clinical-grade AI diagnostics and risk scoring to a ₹6,000 smartphone, ensuring that the **600 Million rural citizens** living in "Dark Zones" (no internet) are never more than a few clicks away from a life-saving diagnosis.
 
 ---
 
@@ -115,4 +115,4 @@ npm run dev -- --host
 ---
 
 ### **🏆 A Healthy India is a Prosperous India.**
-*Built with ❤️ for the villages of India. [JanRakshak AI — Predict Before It's Critical]*
+*Built with ❤️ for the villages of India. [Health Predictor — Predict Before It's Critical]*

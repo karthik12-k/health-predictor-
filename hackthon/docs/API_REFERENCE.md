@@ -1,7 +1,7 @@
-# 🛠️ JanRakshak AI: API Documentation (v1.0)
+# 🛠️ Health Predictor: API Documentation (v1.0)
 ### 🏆 VISION X 2026 Technical Reference
 
-This document outlines the lightweight, high-performance REST API endpoints for the **JanRakshak AI** backend.
+This document outlines the lightweight, high-performance REST API endpoints for the **Health Predictor** backend.
 
 ---
 

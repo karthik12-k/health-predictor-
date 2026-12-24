@@ -75,10 +75,10 @@ def replace_text_in_pptx(template_path, output_path, replacements):
 
 if __name__ == "__main__":
     template = r"C:\Users\vatti\OneDrive\Desktop\CODE WARRIORS.pptx"
-    output = r"C:\Users\vatti\OneDrive\Desktop\JanRakshak_AI_Final_v2.pptx"
+    output = r"C:\Users\vatti\OneDrive\Desktop\Health_Predictor_Final_v2.pptx"
     
     replacements = {
-        "JANARAKSHA AI": "JANRAKSHAK AI",
+        "JANARAKSHA AI": "HEALTH PREDICTOR",
         "[ Write your project's primary objective here in 2\u20133 concise sentences. What problem are you solving? Who benefits from it? What is the key goal? ]": 
             "To reduce preventable mortality at under-resourced rural Primary Health Centres by equipping paramedical staff with an offline-capable AI diagnostic assistant that improves triage accuracy and guides appropriate referral decisions.",
         "Core Feature #1": "AI Risk Scoring",
@@ -112,7 +112,7 @@ if __name__ == "__main__":
         "Competition Readiness\nPolished pitch deck, demo video, and presentation prepared.": 
             "Vision: Aligned with Ayushman Bharat/ABHA for national-level scalability.",
         "[ Summarize your project in 2\u20133 sentences. Restate the problem, how your solution addresses it, and the value it brings to users and society. ]": 
-            "JanRakshak AI empowers 1.2M ASHA workers with clinical-grade diagnostics in zero-connectivity areas. By bridging the gap between rural villages and specialized hospitals, we fulfill the vision of a Healthy and Prosperous India.",
+            "Health Predictor empowers 1.2M ASHA workers with clinical-grade diagnostics in zero-connectivity areas. By bridging the gap between rural villages and specialized hospitals, we fulfill the vision of a Healthy and Prosperous India.",
         "Our solution directly addresses [problem] using [approach].": 
             "Our solution solves the rural connectivity gap using offline-first AI and SMS fallback.",
         "The project introduces [unique aspect] not found in existing solutions.": 

@@ -26,10 +26,10 @@ function MaternalHealth() {
     const [error, setError] = useState('')
     const [tab, setTab] = useState('result') // 'result' | 'anc' | 'emergency' | 'nutrition' | 'birthplan'
     const [speaking, setSpeaking] = useState(false)
-    const [birthPlan, setBirthPlan] = useState(() => JSON.parse(localStorage.getItem('janrakshak_birthplan') || '["", "", "", ""]'))
+    const [birthPlan, setBirthPlan] = useState(() => JSON.parse(localStorage.getItem('health_predictor_birthplan') || '["", "", "", ""]'))
 
     const saveBirthPlan = () => {
-        localStorage.setItem('janrakshak_birthplan', JSON.stringify(birthPlan))
+        localStorage.setItem('health_predictor_birthplan', JSON.stringify(birthPlan))
         alert('Birth Preparedness Plan saved successfully!')
     }
 
@@ -82,7 +82,7 @@ function MaternalHealth() {
         const meds = result.medicines.map(m => `  • ${m.name} (${m.brand}) - ${m.dose}, ${m.frequency}, ${m.duration}`).join('\n')
         const recs = result.recommendations.map(r => `  - ${r}`).join('\n')
         const nutri = result.nutrition.map(n => `  - ${n.title}: ${n.foods.join(', ')}`).join('\n')
-        const text = `🤱 *JanRakshak AI - Maternal Health Report*\n\n` +
+        const text = `🤱 *Health Predictor - Maternal Health Report*\n\n` +
             `*Risk Level:* ${result.risk_level}\n` +
             `*Action:* ${result.risk_action}\n\n` +
             `*Recommendations:*\n${recs}\n\n` +
@@ -90,7 +90,7 @@ function MaternalHealth() {
             `*Medicines (Govt ANC Protocol):*\n${meds}\n\n` +
             `*Emergency Signs - Go to hospital IMMEDIATELY if:*\n` +
             result.emergency_signs.filter(s => s.level === 'RED').map(s => `  🔴 ${s.text}`).join('\n') +
-            `\n\n⚠️ Always consult a qualified doctor. JanRakshak AI - Rural Health Support.`
+            `\n\n⚠️ Always consult a qualified doctor. Health Predictor - Rural Health Support.`
         window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
     }
 

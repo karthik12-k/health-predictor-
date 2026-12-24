@@ -6,8 +6,8 @@ function HealthRecords({ t }) {
 
     useEffect(() => {
         const fetchLocalRecords = () => {
-            const voiceRecords = JSON.parse(localStorage.getItem('janrakshak_records') || '[]').map(r => ({ ...r, type: 'Voice AI' }))
-            const screenRecords = JSON.parse(localStorage.getItem('janrakshak_history') || '[]').map(r => ({ ...r, type: 'Health Screening' }))
+            const voiceRecords = JSON.parse(localStorage.getItem('health_predictor_records') || '[]').map(r => ({ ...r, type: 'Voice AI' }))
+            const screenRecords = JSON.parse(localStorage.getItem('health_predictor_history') || '[]').map(r => ({ ...r, type: 'Health Screening' }))
             const all = [...voiceRecords, ...screenRecords].sort((a,b) => new Date(b.date) - new Date(a.date))
             setRecords(all)
         }
@@ -19,8 +19,8 @@ function HealthRecords({ t }) {
 
     const clearRecords = () => {
         if (window.confirm("Are you sure you want to clear all local health records?")) {
-            localStorage.removeItem('janrakshak_records')
-            localStorage.removeItem('janrakshak_history')
+            localStorage.removeItem('health_predictor_records')
+            localStorage.removeItem('health_predictor_history')
             setRecords([])
         }
     }
@@ -35,18 +35,18 @@ function HealthRecords({ t }) {
             const data = await response.json()
             
             // Update local storage
-            const history = JSON.parse(localStorage.getItem('janrakshak_history') || '[]')
+            const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
             const updatedHistory = history.map(h => {
                 if (h.date === record.date) {
                     return { ...data, date: h.date, patient: h.patient }
                 }
                 return h
             })
-            localStorage.setItem('janrakshak_history', JSON.stringify(updatedHistory))
+            localStorage.setItem('health_predictor_history', JSON.stringify(updatedHistory))
             
             // Refresh view
             const screenRecords = updatedHistory.map(r => ({ ...r, type: 'Health Screening' }))
-            const voiceRecords = JSON.parse(localStorage.getItem('janrakshak_records') || '[]').map(r => ({ ...r, type: 'Voice AI' }))
+            const voiceRecords = JSON.parse(localStorage.getItem('health_predictor_records') || '[]').map(r => ({ ...r, type: 'Voice AI' }))
             setRecords([...voiceRecords, ...screenRecords].sort((a,b) => new Date(b.date) - new Date(a.date)))
             
             alert('✅ Record Synced Successfully with AI Backend!')

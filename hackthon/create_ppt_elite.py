@@ -55,7 +55,7 @@ add_rect(s, 0, 0, W*0.55, H, fill=RGBColor(0x06,0x1a,0x12))
 add_rect(s, 0, 0, Inches(0.12), H, fill=C_SECONDARY)
 
 add_txt(s, "🏆 National Level Hackathon 2026", Inches(0.6), Inches(0.8), Inches(6), Inches(0.5), sz=14, bold=True, col=C_HIGHLIGHT)
-add_txt(s, "🌱 JanRakshak AI", Inches(0.6), Inches(1.8), Inches(7), Inches(1.5), sz=64, bold=True)
+add_txt(s, "🌱 Health Predictor", Inches(0.6), Inches(1.8), Inches(7), Inches(1.5), sz=64, bold=True)
 add_txt(s, '"Predict Before It\'s Critical"', Inches(0.6), Inches(3.2), Inches(6.5), Inches(0.6), sz=24, col=C_ACCENT, italic=True)
 add_txt(s, "Hyper-Resilient, Offline-First Medical Intelligence for\nIndia's 1.2 Million ASHA Workers & 600M Rural Citizens", 
         Inches(0.6), Inches(4.2), Inches(6), Inches(1), sz=18, col=C_WHITE)
@@ -105,7 +105,7 @@ s = blank_slide()
 add_rect(s, 0, 0, W, H, fill=C_PRIMARY)
 add_img(s, IMG_APP, Inches(7.5), Inches(0.8), Inches(5.5), Inches(5.8))
 
-add_txt(s, "💡 Solution: JanRakshak AI — 'Pocket PHC'", Inches(0.5), Inches(0.4), Inches(7), Inches(0.8), sz=38, bold=True)
+add_txt(s, "💡 Solution: Health Predictor — 'Pocket PHC'", Inches(0.5), Inches(0.4), Inches(7), Inches(0.8), sz=38, bold=True)
 add_txt(s, "Decentralizing healthcare through localized AI intelligence.", Inches(0.5), Inches(1.2), Inches(7), Inches(0.4), sz=16, col=C_ACCENT, italic=True)
 
 feats = [
@@ -201,7 +201,7 @@ s = blank_slide()
 add_rect(s, 0, 0, W, H, fill=RGBColor(0x06,0x1a,0x12))
 add_img(s, IMG_COVER, Inches(6.5), 0, Inches(6.83), H)
 
-add_txt(s, "🌱 JanRakshak AI", Inches(0.8), Inches(1.5), Inches(6), Inches(1.2), sz=52, bold=True)
+add_txt(s, "🌱 Health Predictor", Inches(0.8), Inches(1.5), Inches(6), Inches(1.2), sz=52, bold=True)
 add_txt(s, '"Predict Before It\'s Critical"', Inches(0.8), Inches(2.8), Inches(6), Inches(0.6), sz=22, col=C_ACCENT, italic=True)
 
 add_rect(s, Inches(0.8), Inches(4.2), Inches(5.2), Inches(1.8), fill=C_PRIMARY)
@@ -209,9 +209,9 @@ add_txt(s, "🚀 Step into the Future", Inches(1.0), Inches(4.4), Inches(4.5), I
 add_txt(s, "Live Demo: http://localhost:5173", Inches(1.0), Inches(4.9), Inches(4.5), Inches(0.4), sz=13)
 add_txt(s, "React 18 | Python Flask | Gemini AI", Inches(1.0), Inches(5.35), Inches(4.5), Inches(0.35), sz=11, col=C_GRAY)
 
-add_txt(s, "Built with ❤️ for Rural India by Team JanRakshak", Inches(0.8), Inches(6.5), Inches(6), Inches(0.4), sz=14)
+add_txt(s, "Built with ❤️ for Rural India by Team Health Predictor", Inches(0.8), Inches(6.5), Inches(6), Inches(0.4), sz=14)
 
 # ──────────────────────────────────────────────────────────
-OUTPUT = r"D:\hackthon\JanRakshak_AI_Elite_Presentation.pptx"
+OUTPUT = r"D:\hackthon\Health_Predictor_Elite_Presentation.pptx"
 prs.save(OUTPUT)
 print(f"✅ Saved: {OUTPUT}")
