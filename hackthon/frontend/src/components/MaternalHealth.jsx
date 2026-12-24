@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import hospitalMaternal from '../assets/hospital-maternal.jpg'
 import { API_BASE_URL } from '../config'
 
 const ICON_MAP = {
@@ -130,10 +131,20 @@ function MaternalHealth() {
         <div style={{ maxWidth: '980px', margin: '0 auto' }}>
 
             {/* Header */}
-            <div className="glass-card" style={{ textAlign: 'center', padding: '2rem', marginBottom: '1.2rem' }}>
-                <div style={{ fontSize: '3rem' }}>🤱</div>
-                <h2 style={{ margin: '0.3rem 0 0' }}>Maternal & Pregnancy Risk Screener</h2>
-                <p style={{ color: '#666', fontSize: '0.9rem', margin: '0.4rem auto 0', maxWidth: '580px' }}>
+            <div className="glass-card" style={{
+                padding: '2.4rem 2rem',
+                marginBottom: '1.2rem',
+                backgroundImage: `linear-gradient(95deg, rgba(255,255,255,0.93) 0%, rgba(244,253,248,0.86) 55%, rgba(16,48,38,0.22) 100%), url(${hospitalMaternal})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                minHeight: '190px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center'
+            }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#2d6a4f', textTransform: 'uppercase', letterSpacing: '0.06em' }}>🏥 Maternity &amp; Diagnostics Suite</span>
+                <h2 style={{ margin: '0.35rem 0 0', color: '#1b4332' }}>Maternal &amp; Pregnancy Risk Screener</h2>
+                <p style={{ color: '#375849', fontSize: '0.94rem', margin: '0.45rem 0 0', maxWidth: '560px', lineHeight: 1.55 }}>
                     AI-assisted antenatal risk assessment for ASHA workers and rural healthcare providers.
                     Identifies high-risk pregnancies and recommends government ANC protocol.
                 </p>

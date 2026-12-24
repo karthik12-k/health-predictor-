@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import hospitalHero from '../assets/hospital-hero.jpg'
 
 function seededRand(seed, min, max) {
     const x = Math.sin(seed) * 10000
@@ -154,12 +155,23 @@ out 15;`
     return (
         <div className="dashboard">
             {/* Header */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.7rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+            <div className="glass-card" style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                marginBottom: '0.9rem',
+                flexWrap: 'wrap',
+                gap: '0.8rem',
+                padding: '1.5rem 1.8rem',
+                backgroundImage: `linear-gradient(95deg, rgba(255,255,255,0.94) 0%, rgba(244,253,248,0.88) 58%, rgba(16,48,38,0.28) 100%), url(${hospitalHero})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center'
+            }}>
                 <div>
-                    <h2 style={{ margin: 0 }}>{t.dashboard}</h2>
+                    <h2 style={{ margin: 0, color: '#1b4332' }}>🏥 {t.dashboard}</h2>
                     {placeName
-                        ? <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: '#2d6a4f', fontWeight: '600' }}>📍 Showing data for: <strong>{placeName}</strong></p>
-                        : location && <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: '#888' }}>📍 {location.lat.toFixed(4)}°N, {location.lng.toFixed(4)}°E</p>
+                        ? <p style={{ margin: '3px 0 0', fontSize: '0.84rem', color: '#2d6a4f', fontWeight: '600' }}>📍 Showing data for: <strong>{placeName}</strong></p>
+                        : location && <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#4b6b5c' }}>📍 {location.lat.toFixed(4)}°N, {location.lng.toFixed(4)}°E</p>
                     }
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>

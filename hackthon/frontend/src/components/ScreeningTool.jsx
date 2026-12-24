@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import hospitalCare from '../assets/hospital-care.jpg'
 
 function ScreeningTool({ onPredict, loading, onCancel, t }) {
     const [formData, setFormData] = useState({
@@ -34,11 +35,23 @@ function ScreeningTool({ onPredict, loading, onCancel, t }) {
     }
 
     return (
-        <div className="glass-card" style={{ maxWidth: '600px', margin: '0 auto' }}>
-            <h2>{t.start_screening}</h2>
-            <p style={{ marginBottom: '1.5rem', opacity: 0.8 }}>{t.patient_metrics}</p>
+        <div className="glass-card" style={{ maxWidth: '640px', margin: '0 auto', padding: 0, overflow: 'hidden' }}>
+            <div style={{
+                position: 'relative',
+                height: '180px',
+                backgroundImage: `linear-gradient(180deg, rgba(27,67,50,0.18) 0%, rgba(16,48,38,0.82) 100%), url(${hospitalCare})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center 25%',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'flex-end',
+                padding: '1.4rem 1.8rem'
+            }}>
+                <h2 style={{ color: '#fff', margin: 0 }}>{t.start_screening}</h2>
+                <p style={{ margin: '0.25rem 0 0', color: 'rgba(255,255,255,0.9)', fontSize: '0.9rem' }}>{t.patient_metrics}</p>
+            </div>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} style={{ padding: '1.8rem' }}>
                 <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
                     <div className="form-group">
                         <label>{t.age}</label>

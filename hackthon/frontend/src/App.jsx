@@ -10,6 +10,10 @@ import HealthRecords from './components/HealthRecords'
 import EmergencyAlert from './components/EmergencyAlert'
 import { translations } from './translations'
 import { API_BASE_URL } from './config'
+import hospitalBg from './assets/hospital-bg.jpg'
+import hospitalHero from './assets/hospital-hero.jpg'
+import hospitalCare from './assets/hospital-care.jpg'
+import hospitalMaternal from './assets/hospital-maternal.jpg'
 
 function App() {
   const [lang, setLang] = React.useState('en')
@@ -145,67 +149,117 @@ function App() {
   return (
     <div className="App" style={{
       minHeight: '100vh',
-      background: '#041c12', /* Deep medical theme base */
       position: 'relative',
-      overflowX: 'hidden'
+      overflowX: 'hidden',
+      display: 'flex',
+      flexDirection: 'column'
     }}>
       <style>{`
-        /* Multi-Color Mesh Animation */
-        .App-Background {
+        .hospital-page-bg {
           position: fixed;
-          top: 0; left: 0; right: 0; bottom: 0;
+          inset: 0;
           z-index: 0;
-          background: 
-            radial-gradient(circle at 10% 10%, rgba(45, 106, 79, 0.45) 0%, transparent 50%),
-            radial-gradient(circle at 90% 10%, rgba(13, 148, 136, 0.4) 0%, transparent 50%),
-            radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.3) 0%, transparent 60%),
-            radial-gradient(circle at 10% 90%, rgba(99, 102, 241, 0.35) 0%, transparent 50%),
-            radial-gradient(circle at 90% 90%, rgba(168, 85, 247, 0.3) 0%, transparent 50%);
-          background-color: #f0fdf4;
-          animation: bgShift 20s linear infinite alternate;
-        }
-        @keyframes bgShift {
-          0% { filter: hue-rotate(0deg) contrast(1.1); }
-          100% { filter: hue-rotate(30deg) contrast(1.2); }
-        }
-        
-        /* Floating Geometric Design Elements */
-        .design-blob {
-          position: absolute;
-          filter: blur(80px);
-          opacity: 0.6;
-          border-radius: 50%;
-          animation: blobFloat 25s ease-in-out infinite alternate;
-        }
-        .blob1 { width: 500px; height: 500px; background: #6ee7b7; top: -10%; left: -5%; }
-        .blob2 { width: 400px; height: 400px; background: #38bdf8; bottom: 5%; right: -5%; animation-delay: -5s; }
-        .blob3 { width: 350px; height: 350px; background: #c084fc; top: 40%; left: 60%; animation-delay: -10s; }
-        
-        /* Animated Geometric Tech Pulse Line */
-        .tech-line {
-          position: fixed;
-          top: 0; left: 0; right: 0; bottom: 0;
-          background: repeating-linear-gradient(45deg, rgba(45,106,79,0.03) 0px, rgba(45,106,79,0.03) 1px, transparent 1px, transparent 40px);
+          background-image:
+            linear-gradient(180deg, rgba(244, 253, 248, 0.76) 0%, rgba(235, 249, 243, 0.84) 100%),
+            url(${hospitalBg});
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
           pointer-events: none;
-          z-index: 1;
         }
-
-        @keyframes blobFloat {
-          0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-          50% { transform: translate(100px, 50px) scale(1.1) rotate(90deg); }
-          100% { transform: translate(-50px, -80px) scale(0.9) rotate(-45deg); }
+        .hospital-hero-card {
+          position: relative;
+          border-radius: 24px;
+          overflow: hidden;
+          min-height: 390px;
+          display: flex;
+          align-items: center;
+          background-image:
+            linear-gradient(95deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 253, 248, 0.86) 44%, rgba(16, 48, 38, 0.22) 100%),
+            url(${hospitalHero});
+          background-size: cover;
+          background-position: center right;
+          box-shadow: 0 20px 50px rgba(27, 67, 50, 0.16);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          padding: 3rem;
+          margin-bottom: 2rem;
+          text-align: left;
+        }
+        .hospital-hero-content {
+          max-width: 560px;
+          position: relative;
+          z-index: 2;
+        }
+        .hospital-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          background: rgba(45, 106, 79, 0.12);
+          color: #1b4332;
+          font-weight: 700;
+          font-size: 0.82rem;
+          padding: 0.4rem 0.9rem;
+          border-radius: 999px;
+          margin-bottom: 1.1rem;
+          border: 1px solid rgba(45, 106, 79, 0.22);
+        }
+        .hospital-services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 1.4rem;
+        }
+        .service-photo-card {
+          background: rgba(255, 255, 255, 0.92);
+          border-radius: 20px;
+          overflow: hidden;
+          border: 1px solid rgba(167, 243, 208, 0.65);
+          box-shadow: 0 10px 28px rgba(27, 67, 50, 0.1);
+          cursor: pointer;
+          text-align: left;
+          transition: transform 0.25s ease, box-shadow 0.25s ease;
+          padding: 0;
+          font-family: inherit;
+        }
+        .service-photo-card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 18px 40px rgba(27, 67, 50, 0.18);
+        }
+        .service-photo-card img {
+          width: 100%;
+          height: 175px;
+          object-fit: cover;
+          display: block;
+        }
+        .service-photo-body {
+          padding: 1.2rem 1.35rem 1.4rem;
+        }
+        .service-photo-body h3 {
+          margin: 0 0 0.4rem;
+          font-size: 1.12rem;
+          color: #1b4332;
+        }
+        .service-photo-body p {
+          margin: 0;
+          font-size: 0.9rem;
+          color: #4b6b5c;
+          line-height: 1.5;
+        }
+        @media (max-width: 768px) {
+          .hospital-hero-card {
+            padding: 2rem 1.4rem;
+            min-height: 320px;
+            background-image:
+              linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(244, 253, 248, 0.88) 70%, rgba(16, 48, 38, 0.3) 100%),
+              url(${hospitalHero});
+          }
         }
       `}</style>
 
-      {/* Background & Designs Layer */}
-      <div className="App-Background"></div>
-      <div className="tech-line"></div>
-      <div className="design-blob blob1"></div>
-      <div className="design-blob blob2"></div>
-      <div className="design-blob blob3"></div>
+      {/* Soft Hospital Atrium Backdrop */}
+      <div className="hospital-page-bg"></div>
 
-      <nav style={{ position: 'relative', zIndex: 10 }}>
-        <div className="logo">🌱 {t.title}</div>
+      <nav style={{ position: 'sticky', top: 0, zIndex: 200 }}>
+        <div className="logo">🏥 {t.title}</div>
         <div className="nav-links">
           <select value={lang} onChange={(e) => setLang(e.target.value)} style={{ padding: '8px', borderRadius: '8px', border: '1px solid var(--primary)', background: 'white', fontWeight: 'bold' }}>
             <option value="en">English (Global)</option>
@@ -231,10 +285,56 @@ function App() {
 
       <main className="container">
         {view === 'home' && (
-          <div className="hero">
-            <h1 style={{ fontSize: '3.5rem', marginBottom: '1.2rem', color: '#1b4332' }}>{t.title} — {t.tagline}</h1>
-            <p style={{ fontSize: '1.2rem', color: '#555', marginBottom: '2rem' }}>{t.description}</p>
-            <button className="btn" onClick={() => setView('screening')}>{t.start_screening}</button>
+          <div>
+            <section className="hospital-hero-card">
+              <div className="hospital-hero-content">
+                <div className="hospital-badge">🏥 Clinical AI &amp; Rural Hospital Support</div>
+                <h1 style={{ fontSize: 'clamp(2.2rem, 4.2vw, 3.3rem)', marginBottom: '1rem', color: '#1b4332', lineHeight: 1.12 }}>
+                  {t.title} — {t.tagline}
+                </h1>
+                <p style={{ fontSize: '1.1rem', color: '#345747', marginBottom: '1.8rem', lineHeight: 1.65 }}>
+                  {t.description}
+                </p>
+                <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap' }}>
+                  <button className="btn" onClick={() => setView('screening')} style={{ padding: '0.95rem 1.8rem', fontSize: '1rem' }}>
+                    🩺 {t.start_screening}
+                  </button>
+                  <button
+                    className="btn"
+                    onClick={() => setView('dashboard')}
+                    style={{ background: 'rgba(255,255,255,0.9)', color: '#1b4332', border: '1.5px solid #2d6a4f', boxShadow: 'none' }}
+                  >
+                    🏥 {t.dashboard}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section className="hospital-services-grid">
+              <button type="button" className="service-photo-card" onClick={() => setView('screening')}>
+                <img src={hospitalCare} alt="Doctor consulting patient in modern clinic" />
+                <div className="service-photo-body">
+                  <h3>🩺 {t.start_screening}</h3>
+                  <p>Assess heart disease, diabetes, and anemia risk in seconds with offline-ready clinical scoring.</p>
+                </div>
+              </button>
+
+              <button type="button" className="service-photo-card" onClick={() => setView('maternal')}>
+                <img src={hospitalMaternal} alt="Modern maternal care and diagnostics room" />
+                <div className="service-photo-body">
+                  <h3>{t.maternal}</h3>
+                  <p>Antenatal risk assessment, nutrition guidance, and emergency warning signs for mothers.</p>
+                </div>
+              </button>
+
+              <button type="button" className="service-photo-card" onClick={() => setView('dashboard')}>
+                <img src={hospitalHero} alt="Modern community hospital exterior" />
+                <div className="service-photo-body">
+                  <h3>🏥 {t.dashboard}</h3>
+                  <p>Track village-level screenings, high-risk referrals, and nearby primary health centers.</p>
+                </div>
+              </button>
+            </section>
           </div>
         )}
 

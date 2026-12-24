@@ -30,14 +30,8 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   
-  /* Base color - light clinical background */
+  /* Base color - clean clinical hospital background */
   background-color: #f4fdf8;
-  
-  /* Dynamic Moving Gradient Mesh */
-  background-image: linear-gradient(-45deg, #e6f9ed, #bbf7d0, #d1fae5, #86efac);
-  background-size: 300% 300%;
-  animation: bgPulse 12s ease infinite;
-  background-attachment: fixed;
 }
 
 /* Base Gradient Animation */
@@ -47,95 +41,17 @@ body {
   100% { background-position: 0% 50%; }
 }
 
-/* Floating Animated Aurora Blobs */
+/* Floating aurora blobs disabled so hospital backdrop photography stays crisp */
 body::before,
-body::after {
-  content: '';
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(90px);
-  z-index: 0;
-  pointer-events: none;
-  animation: auroraMorph 20s ease-in-out infinite alternate;
+body::after,
+.App::before,
+.App::after {
+  display: none;
 }
 
-body::before {
-  width: 60vw;
-  height: 60vh;
-  top: -10%;
-  left: -20%;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.45) 0%, transparent 70%);
-  animation-delay: 0s;
-}
-
-body::after {
-  width: 70vw;
-  height: 70vh;
-  bottom: -20%;
-  right: -20%;
-  background: radial-gradient(circle, rgba(5, 150, 105, 0.35) 0%, transparent 70%);
-  animation-delay: -10s;
-}
-
-/* Injecting intense morphing motion */
-@keyframes auroraMorph {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.5; }
-  33% { transform: translate(15vw, -10vh) scale(1.2) rotate(45deg); opacity: 0.8; }
-  66% { transform: translate(-10vw, -20vh) scale(0.9) rotate(90deg); opacity: 0.6; }
-  100% { transform: translate(20vw, 15vh) scale(1.1) rotate(180deg); opacity: 0.7; }
-}
-
-@keyframes floatBlob {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  33% {
-    transform: translate(30px, 20px) scale(1.05);
-  }
-
-  66% {
-    transform: translate(-20px, 40px) scale(0.97);
-  }
-
-  100% {
-    transform: translate(10px, -20px) scale(1.03);
-  }
-}
-
-/* Extra blobs injected via .App */
 .App {
   position: relative;
   z-index: 1;
-}
-
-.App::before,
-.App::after {
-  content: '';
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.25;
-  pointer-events: none;
-  z-index: 0;
-  animation: floatBlob 22s ease-in-out infinite alternate-reverse;
-}
-
-.App::before {
-  width: 380px;
-  height: 380px;
-  top: 40%;
-  left: 55%;
-  background: radial-gradient(circle, #bbf7d0 0%, #86efac 70%, transparent 90%);
-}
-
-.App::after {
-  width: 300px;
-  height: 300px;
-  top: 20%;
-  left: 15%;
-  background: radial-gradient(circle, #d1fae5 0%, #6ee7b7 70%, transparent 90%);
-  animation-duration: 26s;
 }
 
 /* ── Layout ── */
@@ -252,9 +168,9 @@ nav {
    GLASS CARDS
 ══════════════════════════════════════════════════════════════ */
 .glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: 22px;
   border: 1px solid rgba(167, 243, 208, 0.55);
   box-shadow: 0 8px 32px rgba(45, 106, 79, 0.1), 0 2px 8px rgba(45, 106, 79, 0.06);
