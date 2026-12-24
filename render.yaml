@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: janrakshak-backend
+    name: health-predictor-
     runtime: python
     region: singapore
     plan: free

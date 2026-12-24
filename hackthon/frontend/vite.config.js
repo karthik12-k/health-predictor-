@@ -33,7 +33,7 @@ export default defineConfig({
     port: 5176,
     proxy: {
       '/api': {
-        target: 'https://janrakshak-backend.onrender.com',
+        target: 'https://health-predictor-qyjq.onrender.com',
         changeOrigin: true,
         secure: false,
       }
