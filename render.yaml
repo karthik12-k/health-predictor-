@@ -4,7 +4,7 @@ services:
     runtime: python
     region: singapore
     plan: free
-    rootDir: hackthon/backend
+    rootDir: predictor/backend
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app_utf8_clean:app
     envVars:

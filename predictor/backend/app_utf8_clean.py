@@ -616,22 +616,253 @@ DISEASE_DB = {
     },
 }
 
-# Keywords for fuzzy matching
+# Keywords for fuzzy multilingual matching (English + Hindi, Telugu, Marathi, Bengali, Tamil, Kannada, Odia, Gujarati, Punjabi, Malayalam + transliterations)
 KEYWORD_MAP = {
-    "high bp": "hypertension", "blood pressure": "hypertension", "bp": "hypertension",
-    "sugar": "diabetes", "blood sugar": "diabetes", "type 2": "diabetes",
-    "tb": "tuberculosis", "chest": "tuberculosis",
-    "loose motion": "diarrhea", "loose stools": "diarrhea", "stomach": "diarrhea",
-    "gas": "acidity", "gastric": "acidity", "heartburn": "acidity", "gerd": "acidity",
-    "flu": "cold", "running nose": "cold", "sneezing": "cold",
-    "breathless": "asthma", "wheezing": "asthma", "breathing": "asthma",
-    "urine infection": "uti", "urinary": "uti", "burning urine": "uti",
-    "iron deficiency": "anemia", "haemoglobin": "anemia", "hemoglobin": "anemia",
-    "migraine": "headache", "head pain": "headache",
-    "itching": "allergy", "rash": "allergy", "sneezing": "allergy",
-    "knee pain": "joint pain", "arthritis": "joint pain", "bone pain": "joint pain",
+    # Fever
+    "fever": "fever", "high temperature": "fever", "temperature": "fever", "viral": "fever",
+    "bukhar": "fever", "bukhari": "fever", "jwaram": "fever", "jvaram": "fever", "taap": "fever", "taav": "fever", "kaichal": "fever", "jwara": "fever", "pani": "fever",
+    "बुखार": "fever", "ज्वर": "fever", "तापमान": "fever", "तेज बुखार": "fever",
+    "జ్వరం": "fever", "జ్వరము": "fever", "వేడి": "fever",
+    "ताप": "fever", "तापा": "fever",
+    "জ্বর": "fever", "গায়ের তাপ": "fever",
+    "காய்ச்சல்": "fever", "சுரம்": "fever",
+    "ಜ್ವರ": "fever", "ಜ್ವರಂ": "fever",
+    "ଜ୍ୱର": "fever", "ଜର": "fever",
+    "તાવ": "fever", "ઝીણો તાવ": "fever",
+    "ਬੁਖਾਰ": "fever", "ਬੁਖ਼ਾਰ": "fever", "ਤਾਪ": "fever",
+    "പനി": "fever",
+
+    # Common Cold / Flu
+    "cold": "cold", "flu": "cold", "running nose": "cold", "runny nose": "cold", "sneezing": "cold", "blocked nose": "cold", "nasal": "cold", "sore throat": "cold",
+    "jukam": "cold", "zukam": "cold", "sardi": "cold", "jalubu": "cold", "thanda": "cold", "shardi": "cold", "negadi": "cold", "sali": "cold",
+    "सर्दी": "cold", "जुकाम": "cold", "जुखाम": "cold", "ज़ुकाम": "cold", "छींक": "cold", "नाक बहना": "cold", "गले में खराश": "cold",
+    "జలుబు": "cold", "తుమ్ములు": "cold", "ముక్కు కారడం": "cold",
+    "सर्दी": "cold", "पडसे": "cold", "शिंका": "cold",
+    "সর্দি": "cold", "ঠান্ডা": "cold", "হাঁচি": "cold", "নাক বন্ধ": "cold",
+    "சளி": "cold", "தும்மல்": "cold", "மூக்கு ஒழுகுதல்": "cold",
+    "ಶೀತ": "cold", "ನೆಗಡಿ": "cold", "ಸೀನು": "cold",
+    "ଥଣ୍ଡା": "cold", "ସର୍ଦ୍ଦି": "cold", "ଛିଙ୍କ": "cold",
+    "શરદી": "cold", "છીંક": "cold", "નાક બંધ": "cold",
+    "ਜ਼ੁਕਾਮ": "cold", "ਜੁਕਾਮ": "cold", "ਸਰਦੀ": "cold", "ਛਿੱਕ": "cold",
+    "ജലദോഷം": "cold", "തുമ്മൽ": "cold",
+
+    # Cough
+    "cough": "cough", "phlegm": "cough", "throat": "cough", "dry cough": "cough", "wet cough": "cough",
+    "khansi": "cough", "khasi": "cough", "daggu": "cough", "dagg": "cough", "khokla": "cough", "kashi": "cough", "irumal": "cough", "kemmu": "cough", "udharas": "cough", "khang": "cough",
+    "खांसी": "cough", "खाँसी": "cough", "ख़ांसी": "cough", "बलगम": "cough", "कफ": "cough", "गले": "cough",
+    "దగ్గు": "cough", "కఫం": "cough", "గొంతు": "cough",
+    "खोकला": "cough", "कफ": "cough",
+    "কাশি": "cough", "কফ": "cough", "গলা ব্যথা": "cough",
+    "இருமல்": "cough", "சளி இருமல்": "cough", "தொண்டை": "cough",
+    "ಕೆಮ್ಮು": "cough", "ಗಂಟಲು": "cough",
+    "କାଶ": "cough", "କଫ": "cough", "ଗଳା": "cough",
+    "ખાંસી": "cough", "ઉધરસ": "cough", "ગળું": "cough",
+    "ਖੰਘ": "cough", "ਬਲਗਮ": "cough", "ਗਲਾ": "cough",
+    "ചുമ": "cough", "കഫം": "cough",
+
+    # Hypertension / High BP
+    "high bp": "hypertension", "blood pressure": "hypertension", "bp": "hypertension", "hypertension": "hypertension",
+    "raktachap": "hypertension", "raktadab": "hypertension", "rakta potu": "hypertension",
+    "ब्लड प्रेशर": "hypertension", "बीपी": "hypertension", "रक्तचाप": "hypertension", "उच्च रक्तचाप": "hypertension",
+    "బీపీ": "hypertension", "బిపి": "hypertension", "రక్తపోటు": "hypertension",
+    "रक्तदाब": "hypertension", "बीपी": "hypertension",
+    "রক্তচাপ": "hypertension", "বিপি": "hypertension", "উচ্চ রক্তচাপ": "hypertension",
+    "இரத்த அழுத்தம்": "hypertension", "பிபி": "hypertension",
+    "ರಕ್ತದೊತ್ತಡ": "hypertension", "ಬಿಪಿ": "hypertension",
+    "ରକ୍ତଚାପ": "hypertension", "ବିପି": "hypertension",
+    "બ્લડ પ્રેશર": "hypertension", "બીપી": "hypertension", "રક્તચાપ": "hypertension",
+    "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ": "hypertension", "ਬੀਪੀ": "hypertension",
+
+    # Diabetes / Sugar
+    "sugar": "diabetes", "blood sugar": "diabetes", "type 2": "diabetes", "diabetes": "diabetes", "diabetic": "diabetes",
+    "madhumeh": "diabetes", "madhumeham": "diabetes",
+    "शुगर": "diabetes", "मधुमेह": "diabetes", "डायबिटीज": "diabetes", "चक्कर": "diabetes",
+    "షుగర్": "diabetes", "మధుమేహం": "diabetes", "చక్కెర": "diabetes",
+    "साखर": "diabetes", "डायबिटीज": "diabetes",
+    "সুগার": "diabetes", "ডায়াবেটিস": "diabetes", "মধুমেহ": "diabetes",
+    "சர்க்கரை": "diabetes", "நீரிழிவு": "diabetes",
+    "ಶುಗರ್": "diabetes", "ಮಧುಮೇಹ": "diabetes", "ಸಕ್ಕರೆ": "diabetes",
+    "ସୁଗାର": "diabetes", "ମଧୁମେହ": "diabetes", "ଡାଇବେଟିସ୍": "diabetes",
+    "શુગર": "diabetes", "ડાયાબિટીસ": "diabetes", "મધુપ્રમેહ": "diabetes",
+    "ਸ਼ੂਗਰ": "diabetes", "ਮਧੂਮੇਹ": "diabetes", "ਡਾਇਬਟੀਜ਼": "diabetes",
+
+    # Heart
+    "heart": "heart", "chest pain": "heart", "angina": "heart", "cardiac": "heart", "palpitation": "heart",
+    "dil": "heart", "hriday": "heart", "gunde": "heart", "seena dard": "heart", "chhati": "heart",
+    "दिल": "heart", "हृदय": "heart", "छाती में दर्द": "heart", "सीने में दर्द": "heart",
+    "గుండె": "heart", "గుండె నొప్పి": "heart", "ఛాతీ నొప్పి": "heart",
+    "छातीत दुखणे": "heart", "हृदयरोग": "heart",
+    "হৃদরোগ": "heart", "বুক ব্যথা": "heart", "হার্ট": "heart",
+    "இதயம்": "heart", "நெஞ்சு வலி": "heart",
+    "ಹೃದಯ": "heart", "ಎದೆ ನೋವು": "heart",
+    "ହୃଦୟ": "heart", "ଛାତି ବ୍ୟଥା": "heart",
+    "હૃદય": "heart", "છાતીમાં દુખાવો": "heart",
+    "ਦਿਲ": "heart", "ਛਾਤੀ ਵਿੱਚ ਦਰਦ": "heart",
+
+    # Tuberculosis
+    "tb": "tuberculosis", "chest": "tuberculosis", "coughing blood": "tuberculosis", "blood cough": "tuberculosis",
+    "టీబీ": "tuberculosis", "క్షయ": "tuberculosis",
+    "टीबी": "tuberculosis", "क्षय": "tuberculosis", "खांसी में खून": "tuberculosis",
+    "যক্ষ্মা": "tuberculosis", "টিবি": "tuberculosis",
+    "காசநோய்": "tuberculosis", "டிபி": "tuberculosis",
+    "ಕ್ಷಯ": "tuberculosis", "ಟಿಬಿ": "tuberculosis",
+    "ଯକ୍ଷ୍ମା": "tuberculosis", "ଟିବି": "tuberculosis",
+    "ટીબી": "tuberculosis", "ક્ષય": "tuberculosis",
+    "ਟੀਬੀ": "tuberculosis", "ਤਪਦਿਕ": "tuberculosis",
+
+    # Diarrhea / Stomach Pain
+    "loose motion": "diarrhea", "loose stools": "diarrhea", "stomach": "diarrhea", "stomach pain": "diarrhea", "diarrhea": "diarrhea", "diarrhoea": "diarrhea", "dysentery": "diarrhea", "belly pain": "diarrhea", "cramp": "diarrhea",
+    "dast": "diarrhea", "pet dard": "diarrhea", "kadupu": "diarrhea", "kadupu noppi": "diarrhea", "virechanalu": "diarrhea", "julab": "diarrhea", "pot dukhi": "diarrhea", "bhedi": "diarrhea", "jhada": "diarrhea", "zada": "diarrhea",
+    "पेट दर्द": "diarrhea", "पेट": "diarrhea", "दस्त": "diarrhea", "पेचिश": "diarrhea", "लूज मोशन": "diarrhea",
+    "కడుపు నొప్పి": "diarrhea", "కడుపు": "diarrhea", "విరేచనాలు": "diarrhea", "నీళ్ళ విరేచనాలు": "diarrhea",
+    "पोटदुखी": "diarrhea", "पोट दुखणे": "diarrhea", "पोट": "diarrhea", "जुलाब": "diarrhea",
+    "পেটব্যথা": "diarrhea", "পেট ব্যথা": "diarrhea", "পেট": "diarrhea", "ডায়রিয়া": "diarrhea", "পাতলা পায়খানা": "diarrhea",
+    "வயிற்று வலி": "diarrhea", "வயிறு வலி": "diarrhea", "வயிறு": "diarrhea", "வயிற்றுப்போக்கு": "diarrhea",
+    "ಹೊಟ್ಟೆ ನೋವು": "diarrhea", "ಹೊಟ್ಟೆನೋವು": "diarrhea", "ಹೊಟ್ಟೆ": "diarrhea", "ಭೇದಿ": "diarrhea",
+    "ପେଟ ବ୍ୟଥା": "diarrhea", "ପେଟବିନ୍ଧା": "diarrhea", "ପେଟ": "diarrhea", "ଝାଡ଼ା": "diarrhea",
+    "પેટમાં દુખાવો": "diarrhea", "પેટ": "diarrhea", "ઝાડા": "diarrhea",
+    "ਪੇਟ ਦਰਦ": "diarrhea", "ਪੇਟ": "diarrhea", "ਦਸਤ": "diarrhea",
+    "വയറുവേദന": "diarrhea", "വയറ്": "diarrhea", "വയറിളക്കം": "diarrhea",
+
+    # Acidity / Gas
+    "gas": "acidity", "gastric": "acidity", "heartburn": "acidity", "gerd": "acidity", "acidity": "acidity", "acid": "acidity", "indigestion": "acidity",
+    "गैस": "acidity", "एसिडिटी": "acidity", "अम्लता": "acidity", "खट्टी डकार": "acidity", "जलन": "acidity",
+    "గ్యాస్": "acidity", "ఎసిడిటీ": "acidity", "కడుపు మంట": "acidity", "పుల్లని త్రేనుపు": "acidity",
+    "गॅस": "acidity", "ऍसिडिटी": "acidity", "जळजळ": "acidity",
+    "গ্যাস": "acidity", "অ্যাসিডিটি": "acidity", "অম্বল": "acidity", "বুকজ্বালা": "acidity",
+    "வாயு": "acidity", "அமிலத்தன்மை": "acidity", "நெஞ்செரிச்சல்": "acidity",
+    "ಗ್ಯಾಸ್": "acidity", "ಅಸಿಡಿಟಿ": "acidity", "ಎದೆಯುರಿ": "acidity",
+    "ଗ୍ୟାସ୍": "acidity", "ଅମ୍ଳ": "acidity", "ଏସିଡିଟି": "acidity",
+    "ગેસ": "acidity", "એસિડિટી": "acidity", "બળતરા": "acidity",
+    "ਗੈਸ": "acidity", "ਐਸਿਡਿਟੀ": "acidity",
+
+    # Asthma / Breathing
+    "breathless": "asthma", "wheezing": "asthma", "breathing": "asthma", "shortness of breath": "asthma", "asthma": "asthma", "breath": "asthma",
+    "saans": "asthma", "dama": "asthma", "swas": "asthma", "shwas": "asthma", "urpasa": "asthma", "aayasam": "asthma", "ubbasam": "asthma", "dhap": "asthma", "moochu": "asthma", "saah": "asthma",
+    "सांस": "asthma", "साँस": "asthma", "श्वास": "asthma", "दम": "asthma", "दमा": "asthma", "सांस फूलना": "asthma",
+    "శ్వాస": "asthma", "ఆయాసం": "asthma", "ఉబ్బసం": "asthma", "ఊపిరి": "asthma",
+    "धाप": "asthma", "अस्थमा": "asthma",
+    "শ্বাস": "asthma", "শ্বাসকষ্ট": "asthma", "হাঁপানি": "asthma",
+    "மூச்சு": "asthma", "மூச்சுத்திணறல்": "asthma", "ஆஸ்துமா": "asthma",
+    "ಉಸಿರಾಟ": "asthma", "ಅಸ್ತಮಾ": "asthma", "ಉಬ್ಬಸ": "asthma",
+    "ଶ୍ୱାସ": "asthma", "ଶ୍ୱାସକଷ୍ଟ": "asthma", "ଆଜମା": "asthma",
+    "શ્વાસ": "asthma", "દમ": "asthma", "અસ્થમા": "asthma",
+    "ਸਾਹ": "asthma", "ਦਮਾ": "asthma", "ਸਾਹ ਚੜ੍ਹਨਾ": "asthma",
+    "ശ്വാസം": "asthma", "ആസ്ത്മ": "asthma",
+
+    # UTI
+    "urine infection": "uti", "urinary": "uti", "burning urine": "uti", "urine pain": "uti", "uti": "uti",
+    "पेशाब": "uti", "पेशाब में जलन": "uti", "मूत्र संक्रमण": "uti",
+    "మూత్రం": "uti", "మూత్రంలో మంట": "uti", "యూరిన్ ఇన్ఫెక్షన్": "uti",
+    "लघवी": "uti", "लघवीला जळजळ": "uti",
+    "প্রস্রাব": "uti", "প্রস্রাবে জ্বালা": "uti",
+    "சிறுநீர்": "uti", "சிறுநீர் எரிச்சல்": "uti",
+    "ಮೂತ್ರ": "uti", "ಮೂತ್ರ ಉರಿ": "uti",
+    "ପରିସ୍ରା": "uti", "ପରିସ୍ରା ଜଳା": "uti",
+    "પેશાબ": "uti", "પેશાબમાં બળતરા": "uti",
+    "ਪਿਸ਼ਾਬ": "uti", "ਪਿਸ਼ਾਬ ਵਿੱਚ ਜਲਣ": "uti",
+
+    # Anemia
+    "iron deficiency": "anemia", "haemoglobin": "anemia", "hemoglobin": "anemia", "anemia": "anemia", "anaemia": "anemia", "weakness": "anemia", "fatigue": "anemia", "low blood": "anemia",
+    "खून की कमी": "anemia", "एनीमिया": "anemia", "कमजोरी": "anemia", "हीमोग्लोबिन": "anemia",
+    "రక్తహీనత": "anemia", "నీరసం": "anemia", "బలహీనత": "anemia",
+    "रक्तक्षय": "anemia", "अशक्तपणा": "anemia",
+    "রক্তশূন্যতা": "anemia", "রক্তাল্পতা": "anemia", "দুর্বলতা": "anemia",
+    "இரத்த சோகை": "anemia", "சோர்வு": "anemia",
+    "ರಕ್ತಹೀನತೆ": "anemia", "ನಿಶ್ಯಕ್ತಿ": "anemia",
+    "ରକ୍ତହୀନତା": "anemia", "ଦୁର୍ବଳତା": "anemia",
+    "એનિમિયા": "anemia", "લોહીની ઉણપ": "anemia", "નબળાઈ": "anemia",
+    "ਖੂਨ ਦੀ ਕਮੀ": "anemia", "ਕਮਜ਼ੋਰੀ": "anemia", "ਅਨੀਮੀਆ": "anemia",
+
+    # Headache / Migraine
+    "migraine": "headache", "head pain": "headache", "headache": "headache", "head ache": "headache",
+    "sir dard": "headache", "sirdard": "headache", "tala noppi": "headache", "talanoppi": "headache", "dokedukhi": "headache", "matha byatha": "headache", "thalaivali": "headache", "talenovu": "headache", "mundabindha": "headache", "mathano dukhavo": "headache", "sir darad": "headache",
+    "सिरदर्द": "headache", "सिर दर्द": "headache", "सर दर्द": "headache", "सरदर्द": "headache", "माइग्रेन": "headache",
+    "తలనొప్పి": "headache", "తల నొప్పి": "headache", "తల": "headache",
+    "डोकेदुखी": "headache", "डोकं": "headache", "डोके दुखणे": "headache",
+    "মাথাব্যথা": "headache", "মাথা ব্যথা": "headache", "মাথা": "headache",
+    "தலைவலி": "headache", "தலை வலி": "headache", "தலை": "headache",
+    "ತಲೆನೋವು": "headache", "ತಲೆ ನೋವು": "headache", "ತಲೆ": "headache",
+    "ମୁଣ୍ଡବିନ୍ଧା": "headache", "ମୁଣ୍ଡ ବିନ୍ଧା": "headache", "ମୁଣ୍ଡ": "headache",
+    "માથાનો દુખાવો": "headache", "માથું દુખે": "headache", "માથું": "headache",
+    "ਸਿਰ ਦਰਦ": "headache", "ਸਿਰਦਰਦ": "headache", "ਸਿਰ": "headache",
+    "തലവേദന": "headache", "തല": "headache",
+
+    # Allergy
+    "itching": "allergy", "allergy": "allergy", "allergic": "allergy", "hives": "allergy",
+    "khujli": "allergy", "khaj": "allergy", "durada": "allergy", "chulkani": "allergy", "arippu": "allergy", "turike": "allergy", "kundia": "allergy", "khanjval": "allergy", "kharish": "allergy",
+    "एलर्जी": "allergy", "खुजली": "allergy", "खाज": "allergy", "दाने": "allergy",
+    "ఎలర్జీ": "allergy", "అలర్జీ": "allergy", "దురద": "allergy", "దద్దుర్లు": "allergy",
+    "ऍलर्जी": "allergy", "अ‍ॅलर्जी": "allergy", "खाज": "allergy",
+    "অ্যালার্জি": "allergy", "চুলকানি": "allergy",
+    "ஒவ்வாமை": "allergy", "அரிப்பு": "allergy",
+    "ಅಲರ್ಜಿ": "allergy", "ತುರಿಕೆ": "allergy",
+    "ଆଲର୍ଜି": "allergy", "କୁଣ୍ଡିଆ": "allergy",
+    "એલર્જી": "allergy", "ખંજવાળ": "allergy",
+    "ਐਲਰਜੀ": "allergy", "ਖਾਰਸ਼": "allergy",
+
+    # Skin Infection
+    "skin rash": "skin infection", "skin": "skin infection", "fungal": "skin infection", "ringworm": "skin infection", "rash": "skin infection", "eczema": "skin infection", "dermatitis": "skin infection", "itch": "skin infection", "boil": "skin infection",
+    "त्वचा": "skin infection", "दाद": "skin infection", "फंगल": "skin infection", "चर्म रोग": "skin infection",
+    "చర్మం": "skin infection", "చర్మ వ్యాధి": "skin infection", "గజ్జి": "skin infection", "తామర": "skin infection",
+    "त्वचारोग": "skin infection", "गजकर्ण": "skin infection", "पुरळ": "skin infection",
+    "ত্বক": "skin infection", "দাদ": "skin infection", "চর্মরোগ": "skin infection",
+    "தோல்": "skin infection", "படர்தாமரை": "skin infection", "சொறி": "skin infection",
+    "ಚರ್ಮ": "skin infection", "ಹುಳುಕಡ್ಡಿ": "skin infection",
+    "ଚର୍ମ": "skin infection", "ଯାଦୁ": "skin infection",
+    "ચામડી": "skin infection", "દાદર": "skin infection",
+    "ਚਮੜੀ": "skin infection", "ਦੱਦ": "skin infection",
+    "ത്വക്ക്": "skin infection", "ചൊറിച്ചിൽ": "skin infection",
+
+    # Joint Pain
+    "knee pain": "joint pain", "arthritis": "joint pain", "bone pain": "joint pain", "joint pain": "joint pain", "body pain": "joint pain", "back pain": "joint pain", "leg pain": "joint pain",
+    "jodon ka dard": "joint pain", "keella noppi": "joint pain", "body ache": "joint pain",
+    "जोड़ों का दर्द": "joint pain", "घुटने का दर्द": "joint pain", "कमर दर्द": "joint pain", "बदन दर्द": "joint pain", "शरीर दर्द": "joint pain",
+    "కీళ్ల నొప్పి": "joint pain", "మోకాలి నొప్పి": "joint pain", "ఒళ్ళు నొప్పులు": "joint pain", "నడుము నొప్పి": "joint pain",
+    "सांधेदुखी": "joint pain", "गुडघेदुखी": "joint pain", "अंगदुखी": "joint pain",
+    "গাঁটে ব্যথা": "joint pain", "হাঁটু ব্যথা": "joint pain", "কোমর ব্যথা": "joint pain", "শরীর ব্যথা": "joint pain",
+    "மூட்டு வலி": "joint pain", "முழங்கால் வலி": "joint pain", "உடல் வலி": "joint pain",
+    "ಕೀಲು ನೋವು": "joint pain", "ಮಂಡಿ ನೋವು": "joint pain", "ಮೈ ಕೈ ನೋವು": "joint pain",
+    "ଗଣ୍ଠି ବ୍ୟଥା": "joint pain", "ଅଣ୍ଟା ବ୍ୟଥା": "joint pain", "ଦେହ ବ୍ୟଥା": "joint pain",
+    "સાંધાનો દુખાવો": "joint pain", "ઘૂંટણનો દુખાવો": "joint pain", "કમરનો દુખાવો": "joint pain",
+    "ਜੋੜਾਂ ਦਾ ਦਰਦ": "joint pain", "ਗੋਡੇ ਦਾ ਦਰਦ": "joint pain", "ਸਰੀਰ ਦਰਦ": "joint pain",
+
+    # Constipation
+    "constipation": "constipation", "hard stool": "constipation", "bloating": "constipation",
+    "kabz": "constipation", "कब्ज": "constipation", "कब्ज़": "constipation",
+    "మలబద్ధకం": "constipation", "बद्धकोष्ठता": "constipation",
+    "কোষ্ঠকাঠিন্য": "constipation", "மலச்சிக்கல்": "constipation",
+    "ಮಲಬದ್ಧತೆ": "constipation", "କୋଷ୍ଠକାଠିନ୍ୟ": "constipation",
+    "કબજિયાત": "constipation", "ਕਬਜ਼": "constipation",
+
+    # Morning Sickness / Nausea / Vomiting
+    "nausea": "morning sickness", "vomiting": "morning sickness", "vomit": "morning sickness", "morning sickness": "morning sickness",
+    "ulti": "morning sickness", "उल्टी": "morning sickness", "मतली": "morning sickness", "जी मिचलाना": "morning sickness",
+    "వాంతి": "morning sickness", "వాంతులు": "morning sickness", "వికారం": "morning sickness",
+    "उलटी": "morning sickness", "मळमळ": "morning sickness",
+    "বমি": "morning sickness", "বমি ভাব": "morning sickness",
+    "வாந்தி": "morning sickness", "குமட்டல்": "morning sickness",
+    "ವಾಂತಿ": "morning sickness", "ವಾಕರಿಕೆ": "morning sickness",
+    "ବାନ୍ତି": "morning sickness", "ବାନ୍ତି": "morning sickness",
+    "ઉલટી": "morning sickness", "ઉબકા": "morning sickness",
+    "ਉਲਟੀ": "morning sickness", "ਜੀ ਕੱਚਾ": "morning sickness",
+
+    # Burn
+    "burn": "burn", "scald": "burn", "fire burn": "burn",
+    "जलना": "burn", "जल गया": "burn", "కాలడం": "burn", "కాలింది": "burn",
+    "भाजणे": "burn", "পোড়া": "burn", "தீக்காயம்": "burn",
+    "ಸುಟ್ಟ ಗಾಯ": "burn", "ପୋଡ଼ା": "burn", "દાઝવું": "burn", "ਸੜਨਾ": "burn",
+
+    # Dengue / Malaria / Typhoid
+    "dengue": "dengue", "डेंगू": "dengue", "డెంగ్యూ": "dengue", "డెంగీ": "dengue", "डेंग्यू": "dengue", "ডেঙ্গু": "dengue", "டெங்கு": "dengue", "ಡೆಂಗ್ಯೂ": "dengue", "ଡେଙ୍ଗୁ": "dengue", "ડેન્ગ્યુ": "dengue", "ਡੇਂਗੂ": "dengue",
+    "malaria": "malaria", "मलेरिया": "malaria", "మలేరియా": "malaria", "ম্যালেরিয়া": "malaria", "மலேரியா": "malaria", "ಮಲೇರಿಯಾ": "malaria", "ମ୍ୟାଲେରିଆ": "malaria", "મેલેરિયા": "malaria", "ਮਲੇਰੀਆ": "malaria",
+    "typhoid": "typhoid", "टाइफाइड": "typhoid", "టైఫాయిడ్": "typhoid", "टायफॉइड": "typhoid", "টাইফয়েড": "typhoid", "டைபாய்டு": "typhoid", "ಟೈಫಾಯಿಡ್": "typhoid", "ଟାଇଫଏଡ୍": "typhoid", "ટાઇફોઇડ": "typhoid", "ਟਾਈਫਾਈਡ": "typhoid",
+
+    # Vitamin D
     "vit d": "vitamin d deficiency", "vitamin d": "vitamin d deficiency", "sunlight": "vitamin d deficiency",
-    "skin rash": "skin infection", "fungal": "skin infection", "ringworm": "skin infection",
+    "विटामिन डी": "vitamin d deficiency", "విటమిన్ డి": "vitamin d deficiency", "ভিটামিন ডি": "vitamin d deficiency",
+    "வைட்டமின் டி": "vitamin d deficiency", "ವಿಟಮಿನ್ ಡಿ": "vitamin d deficiency", "ଭିଟାମିନ୍ ଡି": "vitamin d deficiency",
+    "વિટામિન ડી": "vitamin d deficiency", "ਵਿਟਾਮਿਨ ਡੀ": "vitamin d deficiency",
 }
 
 @app.route('/api/disease-lookup', methods=['POST'])
@@ -648,15 +879,18 @@ def disease_lookup():
         matches.append(DISEASE_DB[query])
         seen_keys.add(query)
 
-    # Keyword alias match (check all keywords)
+    # Keyword alias match (check all multilingual keywords)
     for keyword, key in KEYWORD_MAP.items():
-        if keyword in query and key not in seen_keys:
+        if keyword in query and key not in seen_keys and key in DISEASE_DB:
             matches.append(DISEASE_DB[key])
             seen_keys.add(key)
 
-    # Partial match on keys
+    # Also match keywords stored on individual DISEASE_DB entries
     for key, val in DISEASE_DB.items():
-        if (key in query or query in key) and key not in seen_keys:
+        if key in seen_keys:
+            continue
+        entry_keywords = [k.lower() for k in val.get("keywords", [])]
+        if (key in query or query in key or any(ek in query for ek in entry_keywords)):
             matches.append(val)
             seen_keys.add(key)
 

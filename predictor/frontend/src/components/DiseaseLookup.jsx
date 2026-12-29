@@ -64,7 +64,7 @@ function DiseaseLookup({ t }) {
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && search()}
-                        placeholder="e.g. fever, typhoid, diabetes, high BP..."
+                        placeholder="Type in any language: fever, बुखार, జ్వరం, জ্বর, காய்ச்சல், ಜ್ವರ..."
                         style={{ flex: 1, padding: '0.9rem 1.2rem', borderRadius: '12px', border: '2px solid var(--primary)', fontSize: '1rem', outline: 'none' }}
                     />
                     <button
@@ -82,17 +82,17 @@ function DiseaseLookup({ t }) {
                     {QUICK_SEARCHES.map(name => (
                         <button
                             key={name}
+                            className="chip-btn"
                             onClick={() => handleQuick(name)}
                             style={{
                                 background: query.toLowerCase() === name.toLowerCase() ? 'var(--primary)' : 'rgba(45,106,79,0.08)',
                                 color: query.toLowerCase() === name.toLowerCase() ? '#fff' : 'var(--primary)',
                                 border: '1px solid rgba(45,106,79,0.3)',
                                 borderRadius: '20px',
-                                padding: '4px 14px',
-                                fontSize: '0.8rem',
+                                padding: '5px 14px',
+                                fontSize: '0.82rem',
                                 cursor: 'pointer',
-                                fontWeight: '500',
-                                transition: 'all 0.2s'
+                                fontWeight: '600'
                             }}
                         >
                             {name}
