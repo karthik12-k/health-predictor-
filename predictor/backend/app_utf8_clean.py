@@ -25,8 +25,8 @@ except ImportError:
     PIL_AVAILABLE = False
 
 #  - -‚- - -‚- Gemini API setup  - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚- - -‚-
-# Set your Gemini API key here OR as env var GEMINI_API_KEY
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyCFqIz14Mq9EFVYFBCRAlzWHAVxsO2_JlE")
+# Set GEMINI_API_KEY as an environment variable (never hardcode secrets in source)
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 if GEMINI_AVAILABLE and GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
 
@@ -1130,6 +1130,53 @@ Rules:
                 })
 
             #  - -- - -- WOUND / SKIN mode  - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - -- - --
+            elif scan_mode == 'report':
+                report_prompt = """You are a friendly medical explainer helping rural patients and ASHA workers in India understand a lab report or handwritten doctor prescription.
+Read the uploaded image carefully and respond ONLY in raw JSON (no markdown, no code blocks):
+
+{
+  "title": "<short summary title, e.g. Blood Test Report / Doctor Prescription>",
+  "severity": "<Low | Moderate | High>",
+  "summary": "<2-3 plain-language sentences explaining what the report/prescription shows and whether values look normal or high/low>",
+  "key_points": ["<point 1>", "<point 2>", "<point 3>"],
+  "next_steps": ["<action 1>", "<action 2>"]
+}
+
+Rules:
+- If unreadable or not a medical document, say so politely in summary and set severity to 'Low'.
+- Use very simple language suitable for patients.
+- Respond ONLY with the raw JSON object."""
+
+                response = model.generate_content([report_prompt, image_part])
+                raw_text = response.text.strip()
+                if raw_text.startswith("```"):
+                    raw_text = raw_text.split("```")[1]
+                    if raw_text.startswith("json"):
+                        raw_text = raw_text[4:]
+                raw_text = raw_text.strip()
+
+                import json as _json
+                ai_data = _json.loads(raw_text)
+                severity = ai_data.get("severity", "Low")
+                severity_color = {"Low": "#40916c", "Moderate": "#f4a261", "High": "#e63946"}.get(severity, "#40916c")
+
+                return jsonify({
+                    "scan_type": "report",
+                    "diagnosis": ai_data.get("title", "Medical Report / Prescription Summary"),
+                    "severity": severity,
+                    "severity_color": severity_color,
+                    "ai_description": ai_data.get("summary", ""),
+                    "medicines": [],
+                    "remedies": [
+                        {"emoji": "📋", "name": f"Key Finding {i + 1}", "how": pt}
+                        for i, pt in enumerate(ai_data.get("key_points", []))
+                    ] + [
+                        {"emoji": "✅", "name": f"Next Step {i + 1}", "how": ns}
+                        for i, ns in enumerate(ai_data.get("next_steps", []))
+                    ],
+                    "disclaimer": "⚠️ AI summary for understanding only. Always confirm lab results and dosages with your doctor or pharmacist."
+                })
+
             else:
                 wound_prompt = """You are a medical AI assistant supporting rural healthcare workers in India.
 Analyse the provided image carefully and respond in the following EXACT JSON format (no markdown, no code blocks):
@@ -1218,6 +1265,22 @@ Rules:
             "medicines": BONE_FRACTURE_MEDICINES,
             "remedies": BONE_REMEDIES,
             "disclaimer": "⚠️ Gemini API Offline. Displaying High-Risk Safety Protocol as a precaution."
+        })
+    if scan_mode == 'report':
+        return jsonify({
+            "scan_type": "report",
+            "diagnosis": "Report Explainer (Offline / No API Key Configured)",
+            "severity": "Low",
+            "severity_color": "#40916c",
+            "ai_description": "Live AI OCR requires GEMINI_API_KEY configured on the server. Meanwhile, use this quick checklist to read your report or prescription safely.",
+            "medicines": [],
+            "remedies": [
+                {"emoji": "❤️", "name": "Blood Pressure Normal", "how": "Healthy range is usually below 120/80 mmHg. Values >= 140/90 need a doctor visit."},
+                {"emoji": "🩸", "name": "Blood Sugar & HbA1c", "how": "Fasting glucose < 100 mg/dL is normal; >= 126 mg/dL suggests diabetes."},
+                {"emoji": "🧪", "name": "Hemoglobin (Hb)", "how": "Typically 12-16 g/dL (women) and 13-17 g/dL (men). Below 11 indicates anemia."},
+                {"emoji": "💊", "name": "Prescription Safety", "how": "Confirm medicine name, dose, morning/night timing, and days with your pharmacist before taking."}
+            ],
+            "disclaimer": "⚠️ Set GEMINI_API_KEY in Render Environment Variables to enable automatic photo reading of handwritten prescriptions and lab reports."
         })
     return jsonify(GENERIC_WOUND_RESPONSE)
 

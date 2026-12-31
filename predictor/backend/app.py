@@ -25,8 +25,8 @@ except ImportError:
     PIL_AVAILABLE = False
 
 # ── Gemini API setup ──────────────────────────────────────────────────────────
-# Set your Gemini API key here OR as env var GEMINI_API_KEY
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "AIzaSyCFqIz14Mq9EFVYFBCRAlzWHAVxsO2_JlE")
+# Set GEMINI_API_KEY as an environment variable (never hardcode secrets in source)
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 if GEMINI_AVAILABLE and GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
 

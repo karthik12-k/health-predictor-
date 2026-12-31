@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { API_BASE_URL } from '../config'
 
 const QUICK_SEARCHES = [
@@ -8,12 +8,37 @@ const QUICK_SEARCHES = [
     'Joint Pain', 'Skin Infection', 'Vitamin D Deficiency', 'Heart'
 ]
 
-function DiseaseLookup({ t }) {
+function DiseaseLookup() {
     const [query, setQuery] = useState('')
     const [results, setResults] = useState([])
     const [suggestions, setSuggestions] = useState([])
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
+    const [speakingIdx, setSpeakingIdx] = useState(null)
+
+    useEffect(() => () => {
+        if (window.speechSynthesis) window.speechSynthesis.cancel()
+    }, [])
+
+    const speakResult = (result, idx) => {
+        if (!window.speechSynthesis) {
+            alert('Voice read-aloud is not supported in this browser.')
+            return
+        }
+        if (speakingIdx === idx) {
+            window.speechSynthesis.cancel()
+            setSpeakingIdx(null)
+            return
+        }
+        window.speechSynthesis.cancel()
+        const meds = (result.medicines || []).map(m => `${m.name}, brand ${m.brand}, ${m.dose}, ${m.frequency}`).join('. ')
+        const rems = (result.remedies || []).map(r => `${r.name}: ${r.how}`).join('. ')
+        const utt = new SpeechSynthesisUtterance(`${result.display}. Medicines: ${meds}. Home remedies: ${rems}. Consult a doctor before taking any medicine.`)
+        utt.onend = () => setSpeakingIdx(null)
+        utt.onerror = () => setSpeakingIdx(null)
+        setSpeakingIdx(idx)
+        window.speechSynthesis.speak(utt)
+    }
 
     const search = async (searchQuery) => {
         const q = searchQuery || query
@@ -123,14 +148,23 @@ function DiseaseLookup({ t }) {
             {/* Results */}
             {results.length > 0 && results.map((result, idx) => (
                 <div key={idx} className="glass-card" style={{ marginBottom: '1.5rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                         <div>
                             <h3 style={{ margin: 0 }}>🏥 {result.display}</h3>
-                            <p style={{ margin: 0, fontSize: '0.8rem', color: '#888' }}>{result.medicines.length} medicine(s) found</p>
+                            <p style={{ margin: 0, fontSize: '0.8rem', color: '#888' }}>{result.medicines.length} medicine(s) &amp; {(result.remedies || []).length} home remedy(s)</p>
                         </div>
-                        <button className="btn" style={{ fontSize: '0.8rem', padding: '0.4rem 1rem' }} onClick={() => window.print()}>
-                            🖨️ Print
-                        </button>
+                        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                            <button
+                                className="btn"
+                                style={{ fontSize: '0.8rem', padding: '0.4rem 1rem', background: speakingIdx === idx ? '#dc2626' : '#2563eb' }}
+                                onClick={() => speakResult(result, idx)}
+                            >
+                                {speakingIdx === idx ? '⏹ Stop' : '🔊 Listen'}
+                            </button>
+                            <button className="btn" style={{ fontSize: '0.8rem', padding: '0.4rem 1rem' }} onClick={() => window.print()}>
+                                🖨️ Print
+                            </button>
+                        </div>
                     </div>
 
                     {/* ── Medicines Table ── */}

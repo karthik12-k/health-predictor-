@@ -14,9 +14,15 @@ const SCAN_MODES = [
         description: 'Detect fractures & cracks from X-ray images',
         icon: '🦴',
     },
+    {
+        id: 'report',
+        label: '📄 Report / Rx Explainer',
+        description: 'Upload a lab test report or doctor prescription for a simple explanation',
+        icon: '📄',
+    },
 ]
 
-function WoundAnalyzer({ t }) {
+function WoundAnalyzer() {
     const [scanMode, setScanMode] = useState('wound')
     const [imageFile, setImageFile] = useState(null)
     const [imagePreview, setImagePreview] = useState(null)

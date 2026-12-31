@@ -83,35 +83,52 @@ function RecenterMap({ center }) {
 }
 
 function HospitalMap({ hospitals, patientLat, patientLng }) {
+    const propLat = patientLat && !isNaN(parseFloat(patientLat)) ? parseFloat(patientLat) : null
+    const propLng = patientLng && !isNaN(parseFloat(patientLng)) ? parseFloat(patientLng) : null
+    const hasPropsLocation = propLat !== null && propLng !== null
+
     const [detectedLat, setDetectedLat] = useState(null)
     const [detectedLng, setDetectedLng] = useState(null)
-    const [gpsLoading, setGpsLoading] = useState(false)
+    const [gpsDone, setGpsDone] = useState(!(!hasPropsLocation && navigator.geolocation))
     const [gpsError, setGpsError] = useState('')
     const [routingTo, setRoutingTo] = useState(null)
+    const [showHeatmap, setShowHeatmap] = useState(true)
+    const [clusterPoints] = useState(() => {
+        try {
+            const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
+            return history
+                .filter(h => h.patient?.lat && h.patient?.lng && !isNaN(parseFloat(h.patient.lat)) && !isNaN(parseFloat(h.patient.lng)))
+                .slice(0, 25)
+                .map(h => ({
+                    lat: parseFloat(h.patient.lat),
+                    lng: parseFloat(h.patient.lng),
+                    status: h.overall_status || 'Stable',
+                    color: h.overall_color === 'red' ? '#dc2626' : h.overall_color === 'yellow' ? '#d97706' : '#16a34a',
+                    date: h.date
+                }))
+        } catch {
+            return []
+        }
+    })
 
     // Try to get GPS from browser if not passed as props
     useEffect(() => {
-        const hasPropsLocation = patientLat && patientLng && !isNaN(parseFloat(patientLat)) && !isNaN(parseFloat(patientLng))
-        if (!hasPropsLocation && navigator.geolocation) {
-            setGpsLoading(true)
-            navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                    setDetectedLat(pos.coords.latitude)
-                    setDetectedLng(pos.coords.longitude)
-                    setGpsLoading(false)
-                },
-                () => {
-                    setGpsError('GPS access denied - showing generic area.')
-                    setGpsLoading(false)
-                },
-                { enableHighAccuracy: true, timeout: 8000 }
-            )
-        }
-    }, [patientLat, patientLng])
+        if (hasPropsLocation || !navigator.geolocation) return
+        navigator.geolocation.getCurrentPosition(
+            (pos) => {
+                setDetectedLat(pos.coords.latitude)
+                setDetectedLng(pos.coords.longitude)
+                setGpsDone(true)
+            },
+            () => {
+                setGpsError('GPS access denied - showing generic area.')
+                setGpsDone(true)
+            },
+            { enableHighAccuracy: true, timeout: 8000 }
+        )
+    }, [hasPropsLocation])
 
-    // Resolve which coordinates to use (priority: props > browser GPS > India center)
-    const propLat = patientLat && !isNaN(parseFloat(patientLat)) ? parseFloat(patientLat) : null
-    const propLng = patientLng && !isNaN(parseFloat(patientLng)) ? parseFloat(patientLng) : null
+    const gpsLoading = !hasPropsLocation && !gpsDone
 
     const lat = propLat ?? detectedLat ?? 20.5937
     const lng = propLng ?? detectedLng ?? 78.9629
@@ -168,10 +185,28 @@ function HospitalMap({ hospitals, patientLat, patientLng }) {
             )}
 
             {/* Legend */}
-            <div style={{ display: 'flex', gap: '1.2rem', marginBottom: '0.75rem', fontSize: '0.78rem', color: '#555' }}>
+            <div style={{ display: 'flex', gap: '1.1rem', marginBottom: '0.75rem', fontSize: '0.78rem', color: '#555', flexWrap: 'wrap', alignItems: 'center' }}>
                 <span>🔴 Your Location</span>
                 <span>🟢 Nearby Hospitals</span>
-                <span style={{ color: '#2d6a4f', fontWeight: 'bold' }}>🛣️ Click 'Get Route' in Marker to view path</span>
+                <span style={{ color: '#2d6a4f', fontWeight: 'bold' }}>🛣️ Click 'Get Route' in Marker</span>
+                <button
+                    type="button"
+                    className="chip-btn"
+                    onClick={() => setShowHeatmap(v => !v)}
+                    style={{
+                        marginLeft: 'auto',
+                        background: showHeatmap ? '#fef2f2' : '#f3f4f6',
+                        color: showHeatmap ? '#b91c1c' : '#4b5563',
+                        border: `1px solid ${showHeatmap ? '#fca5a5' : '#d1d5db'}`,
+                        borderRadius: '999px',
+                        padding: '3px 10px',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        cursor: 'pointer'
+                    }}
+                >
+                    🔥 {showHeatmap ? 'Hide Risk Heatmap' : 'Show Risk Heatmap'} ({clusterPoints.length})
+                </button>
             </div>
 
             <div style={{ height: '380px', borderRadius: '12px', overflow: 'hidden' }}>
@@ -204,6 +239,22 @@ function HospitalMap({ hospitals, patientLat, patientLng }) {
                             )}
                         </>
                     )}
+
+                    {/* Anonymized Screening Risk Heatmap Circles */}
+                    {showHeatmap && clusterPoints.map((pt, idx) => (
+                        <Circle
+                            key={`heat-${idx}`}
+                            center={[pt.lat, pt.lng]}
+                            radius={450}
+                            pathOptions={{ color: pt.color, fillColor: pt.color, fillOpacity: 0.25, weight: 1.5 }}
+                        >
+                            <Popup>
+                                <strong>🔥 Screening Cluster Point</strong><br />
+                                Status: <strong>{pt.status}</strong><br />
+                                <span style={{ fontSize: '0.78rem', color: '#6b7280' }}>{new Date(pt.date).toLocaleDateString()}</span>
+                            </Popup>
+                        </Circle>
+                    ))}
 
                     {/* Nearby hospitals - always shown */}
                     {hospitalLocations.map((loc, i) => (

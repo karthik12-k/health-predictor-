@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import ScreeningTool from './components/ScreeningTool'
 import Dashboard from './components/Dashboard'
 import Results from './components/Results'
@@ -58,7 +58,7 @@ function App() {
         localStorage.setItem('health_predictor_history', JSON.stringify(updatedHistory))
         console.log(`✅ Health Predictor Sync: Record from ${new Date(record.date).toLocaleTimeString()} synced.`)
       }
-    } catch (e) {
+    } catch {
       // Background fail is silent - it will retry next interval
     }
   }
@@ -122,20 +122,21 @@ function App() {
           body: JSON.stringify(formData),
         })
         const data = await response.json()
-        setPredictionData(data)
+        const enriched = { ...data, patient: formData }
+        setPredictionData(enriched)
         setView('results')
 
         const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
-        history.unshift({ ...data, date: new Date().toISOString(), patient: formData, status: 'synced' })
+        history.unshift({ ...enriched, date: new Date().toISOString(), status: 'synced' })
         localStorage.setItem('health_predictor_history', JSON.stringify(history.slice(0, 50)))
 
       } catch (error) {
         console.error('Error fetching prediction:', error)
         // Advanced Local CDSS Fallback
-        const offlineResult = calculateOfflineRisk(formData)
+        const offlineResult = { ...calculateOfflineRisk(formData), patient: formData }
         
         const history = JSON.parse(localStorage.getItem('health_predictor_history') || '[]')
-        history.unshift({ ...offlineResult, date: new Date().toISOString(), patient: formData, status: 'pending' })
+        history.unshift({ ...offlineResult, date: new Date().toISOString(), status: 'pending' })
         localStorage.setItem('health_predictor_history', JSON.stringify(history.slice(0, 50)))
         
         setPredictionData(offlineResult)

@@ -290,7 +290,7 @@ const normalizeBackendResult = (item, idx) => ({
     remedies: item.remedies || []
 })
 
-function VoiceSymptomChecker({ t }) {
+function VoiceSymptomChecker() {
     const [isRecording, setIsRecording] = useState(false)
     const [transcript, setTranscript] = useState('')
     const [lang, setLang] = useState('hi-IN')
@@ -298,7 +298,34 @@ function VoiceSymptomChecker({ t }) {
     const [analyzing, setAnalyzing] = useState(false)
     const [diagnosis, setDiagnosis] = useState(null)
     const [sourceMode, setSourceMode] = useState('')
+    const [speakingIdx, setSpeakingIdx] = useState(null)
     const recognitionRef = useRef(null)
+
+    useEffect(() => () => {
+        if (window.speechSynthesis) window.speechSynthesis.cancel()
+    }, [])
+
+    const speakDiagnosisCard = (d, idx) => {
+        if (!window.speechSynthesis) {
+            alert('Voice read-aloud is not supported in this browser.')
+            return
+        }
+        if (speakingIdx === idx) {
+            window.speechSynthesis.cancel()
+            setSpeakingIdx(null)
+            return
+        }
+        window.speechSynthesis.cancel()
+        const medText = (d.medicines || []).map(m => `${m.name}, brand ${m.brand || ''}, dose ${m.dose}, ${m.frequency || m.freq || ''}`).join('. ')
+        const remText = (d.remedies || []).map(r => `${r.name}: ${r.how}`).join('. ')
+        const full = `${d.name}. Risk level ${d.triage}. ${medText ? `Medicines: ${medText}.` : ''} ${remText ? `Home remedies: ${remText}.` : ''} Always consult a doctor.`
+        const utt = new SpeechSynthesisUtterance(full)
+        utt.lang = lang
+        utt.onend = () => setSpeakingIdx(null)
+        utt.onerror = () => setSpeakingIdx(null)
+        setSpeakingIdx(idx)
+        window.speechSynthesis.speak(utt)
+    }
 
     useEffect(() => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -511,9 +538,28 @@ function VoiceSymptomChecker({ t }) {
                                 <h4 style={{ margin: 0, fontSize: '1.18rem', color: d.triage === 'High' ? '#b91c1c' : '#1b4332' }}>
                                     🏥 {d.name}
                                 </h4>
-                                <span className={`badge ${d.triage === 'High' ? 'badge-high' : d.triage === 'Moderate' ? 'badge-moderate' : 'badge-low'}`}>
-                                    {d.triage} Risk
-                                </span>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                    <button
+                                        type="button"
+                                        className="chip-btn"
+                                        onClick={() => speakDiagnosisCard(d, i)}
+                                        style={{
+                                            background: speakingIdx === i ? '#dc2626' : '#2563eb',
+                                            color: '#fff',
+                                            border: 'none',
+                                            borderRadius: '999px',
+                                            padding: '5px 12px',
+                                            fontSize: '0.78rem',
+                                            fontWeight: 700,
+                                            cursor: 'pointer'
+                                        }}
+                                    >
+                                        {speakingIdx === i ? '⏹ Stop' : '🔊 Listen'}
+                                    </button>
+                                    <span className={`badge ${d.triage === 'High' ? 'badge-high' : d.triage === 'Moderate' ? 'badge-moderate' : 'badge-low'}`}>
+                                        {d.triage} Risk
+                                    </span>
+                                </div>
                             </div>
 
                             {/* Medical Prescription */}

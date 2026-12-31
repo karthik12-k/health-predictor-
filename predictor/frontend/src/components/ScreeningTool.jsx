@@ -3,8 +3,10 @@ import hospitalCare from '../assets/hospital-care.jpg'
 
 function ScreeningTool({ onPredict, loading, onCancel, t }) {
     const [formData, setFormData] = useState({
+        patientName: '',
         age: '',
         weight: '',
+        height: '',
         systolic: '',
         diastolic: '',
         glucose: '',
@@ -52,6 +54,10 @@ function ScreeningTool({ onPredict, loading, onCancel, t }) {
             </div>
 
             <form onSubmit={handleSubmit} style={{ padding: '1.8rem' }}>
+                <div className="form-group">
+                    <label>👤 Patient / Family Member Name (optional)</label>
+                    <input type="text" name="patientName" value={formData.patientName} onChange={handleChange} placeholder="e.g. Self, Mother, Ravi" />
+                </div>
                 <div className="grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
                     <div className="form-group">
                         <label>{t.age}</label>
@@ -60,6 +66,10 @@ function ScreeningTool({ onPredict, loading, onCancel, t }) {
                     <div className="form-group">
                         <label>{t.weight || 'Weight (kg)'}</label>
                         <input type="number" step="0.1" name="weight" value={formData.weight} onChange={handleChange} required placeholder="kg" />
+                    </div>
+                    <div className="form-group">
+                        <label>📏 Height (cm, for BMI)</label>
+                        <input type="number" step="0.1" name="height" value={formData.height} onChange={handleChange} placeholder="e.g. 165" />
                     </div>
                     <div className="form-group">
                         <label>{t.systolic}</label>

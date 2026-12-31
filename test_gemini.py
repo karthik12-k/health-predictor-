@@ -1,8 +1,10 @@
 import os
 import google.generativeai as genai
 
-# Use the key from app_utf8_clean.py
-GEMINI_API_KEY = "AIzaSyCFqIz14Mq9EFVYFBCRAlzWHAVxsO2_JlE"
+# Read key from environment variable GEMINI_API_KEY
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+if not GEMINI_API_KEY:
+    raise SystemExit("Please set the GEMINI_API_KEY environment variable first.")
 genai.configure(api_key=GEMINI_API_KEY)
 
 try:
