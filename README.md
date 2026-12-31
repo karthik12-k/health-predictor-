@@ -14,7 +14,7 @@
 - **Problem Code:** PH001 (predicts the stage of health problem before critical)
 - **Backend Deployment:** [https://health-predictor-qyjq.onrender.com](https://health-predictor-qyjq.onrender.com)
 - **Demo Video Link:** [Watch Demo on YouTube / Drive](https://1drv.ms/v/c/2ebbeb31c047906b/IQBxKWIECHSkQZf7XmTzOS3yARp8o5k5U2dGGzD7V4QbTes?e=TgE1uG)
-- **Live Presentation:** [D:\surya rao\predictor\Health_Predictor_Elite_Presentation.pptx](./predictor/Health_Predictor_Elite_Presentation.pptx)
+- **Live Presentation:** [Health Predictor Presentation (Google Slides)](https://docs.google.com/presentation/d/1mH16wTNxZswMIA16bDk_7cgIdkdOrSU6/edit)
 
 ---
 
